@@ -9,6 +9,7 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
   - cartões e botões com cantos arredondados (antes eram retos), e o item selecionado do menu em pílula;
   - destaque azul nos botões principais e no item selecionado do menu;
   - ícones do menu coloridos por grupo (MASTER verde, MANUTENÇÃO ciano, TWEAKING laranja, JOGOS roxo, DESEMPENHO amarelo, FERRAMENTAS azul, MAKER ciano-claro). O desenho continua o da fonte de ícones do Windows; o estilo de linha da referência fica para depois.
+  - grupo MASTER com ícones de linha desenhados (sistema, sensores, placa de vídeo, discos, energia e rede), no estilo da referência;
   - tema Legacy fica com os ícones de antes.
 - Os cantos arredondados passam a valer no tema atual pelos tokens `R*` do Theme.xaml; o Legacy continua com os valores da 0.12.0.
 - Teste dos cantos ajustado: exige cantos arredondados nos dois temas, em vez de cantos zerados no atual.

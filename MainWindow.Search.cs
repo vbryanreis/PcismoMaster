@@ -144,9 +144,39 @@ public partial class MainWindow
             var key = GroupIconColors.FirstOrDefault(g => g.Group == p.Group).Key;
             if (key == null || FindName(p.Nav) is not RadioButton r || r.Content is not StackPanel sp) continue;
             if (sp.Children.OfType<TextBlock>().FirstOrDefault() is { } icon && icon.FontFamily?.Source?.Contains("Fluent", StringComparison.OrdinalIgnoreCase) == true)
+            {
                 icon.Foreground = (Brush)FindResource(key);
+                // Grupo MASTER: ícone de linha desenhado (como a referência) no lugar da fonte do Windows.
+                if (p.Group == "MASTER" && LineIcons.TryGetValue(p.Nav, out var data))
+                {
+                    int at = sp.Children.IndexOf(icon);
+                    sp.Children[at] = new System.Windows.Shapes.Path
+                    {
+                        Data = Geometry.Parse(data), Stroke = (Brush)FindResource(key), StrokeThickness = 2.2,
+                        StrokeLineJoin = PenLineJoin.Round, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round,
+                        Stretch = Stretch.Uniform, Width = 18, Height = 18, Margin = new Thickness(5, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center
+                    };
+                }
+            }
         }
     }
+
+    /// <summary>Desenhos de linha (grade de 24 × 24) dos itens do grupo MASTER.</summary>
+    private static readonly Dictionary<string, string> LineIcons = new()
+    {
+        // Sistema: monitor com base
+        ["NavSystem"] = "M3,4 H21 V16 H3 Z M9,20 H15 M12,16 V20",
+        // Sensores: termômetro
+        ["NavSensors"] = "M12,3 A2,2 0 0 0 10,5 V14.5 A4,4 0 1 0 14,14.5 V5 A2,2 0 0 0 12,3 Z M12,10 V17",
+        // Placa de vídeo: placa com dois ventiladores
+        ["NavGpu"] = "M2,7 H22 V17 H2 Z M5,12 A3,3 0 1 0 11,12 A3,3 0 1 0 5,12 Z M13,12 A3,3 0 1 0 19,12 A3,3 0 1 0 13,12 Z",
+        // Discos: cilindro
+        ["NavDisks"] = "M4,6 A8,3 0 1 0 20,6 A8,3 0 1 0 4,6 Z M4,6 V18 A8,3 0 0 0 20,18 V6 M4,12 A8,3 0 0 0 20,12",
+        // Energia: raio
+        ["NavEnergy"] = "M13,2 L5,14 H11 L10,22 L19,10 H13 Z",
+        // Rede: três nós ligados
+        ["NavNet"] = "M12,3 V8 M5,8 H19 M5,8 V12 M19,8 V12 M2,12 H8 V18 H2 Z M16,12 H22 V18 H16 Z M9,12 H15 V18 H9 Z",
+    };
 
     /// <summary>Ao passar o mouse sobre um item do menu, mostra o que a página faz (a mesma descrição do catálogo da busca).</summary>
     private void InitNavTooltips()
