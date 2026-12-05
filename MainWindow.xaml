@@ -474,6 +474,12 @@
                                     <TextBlock Text="Utilidades" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
+                            <RadioButton x:Name="NavTorrent" Style="{StaticResource NavItem}" Tag="PageTorrent" Checked="Nav_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Torrent" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </RadioButton>
                             </StackPanel>
                             <ToggleButton x:Name="GrpMaker" Style="{StaticResource NavGroup}" Content="MAKER"/>
                             <StackPanel x:Name="GrpMakerItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpMaker, Converter={StaticResource BoolVis}}">
@@ -3326,6 +3332,46 @@
                 </ScrollViewer>
 
                 <!-- ===== FERRAMENTAS · Utilidades (baixar vídeos + Finder) ===== -->
+                <ScrollViewer x:Name="PageTorrent" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="36,30,36,30">
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Torrent" Style="{StaticResource H1}"/>
+                            <TextBlock Text="Baixe por link magnet ou arquivo .torrent, sem precisar de outro programa" Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,22">
+                            <StackPanel>
+                                <TextBlock Text="Link magnet" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TorrentMagnet" Padding="8,6" VerticalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="Adicionar" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentAddMagnet_Click"/>
+                                </Grid>
+                                <TextBlock Text="Pasta de destino" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TorrentFolder" Padding="8,6" VerticalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="Escolher pasta" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentBrowse_Click"/>
+                                </Grid>
+                                <Button Style="{StaticResource OutlineButton}" Content="Adicionar arquivo .torrent" Padding="16,8" HorizontalAlignment="Left" Click="BtnTorrentAddFile_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Name="TorrentStatus" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <ListBox x:Name="TorrentList" Height="300" FontFamily="{StaticResource Mono}" FontSize="12" Margin="0,0,0,12"/>
+                        <WrapPanel>
+                            <Button Style="{StaticResource OutlineButton}" Content="Pausar" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentPause_Click"/>
+                            <Button Style="{StaticResource OutlineButton}" Content="Retomar" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentResume_Click"/>
+                            <Button Style="{StaticResource OutlineButton}" Content="Remover da lista" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentRemove_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
                 <ScrollViewer x:Name="PageUtil" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="36,30,36,30">
                         <StackPanel Margin="0,0,0,14">

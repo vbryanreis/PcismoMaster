@@ -160,6 +160,9 @@ public partial class MainWindow : Window
             ShutdownInteg();
             _launchCts?.Cancel();
             _monitor.Dispose();
+            // Para os downloads e grava o estado sem travar a janela (o fechamento não espera o motor).
+            _torrentTimer?.Stop();
+            if (_torrent != null) { _ = _torrent.DisposeAsync().AsTask(); _torrent = null; }
         };
     }
 
@@ -309,6 +312,7 @@ public partial class MainWindow : Window
             case "PageMakerPorts": ScanUsb(); break;
             case "PageMakerDrv": InitMakerDrivers(); break;
             case "PageUtil": InitUtil(); break;
+            case "PageTorrent": InitTorrent(); break;
             case "PageUninstall": InitUninstall(); break;
             case "PageSettings": InitSettings(); break;
             case "PageMaint": InitMaint(); break;
@@ -319,7 +323,7 @@ public partial class MainWindow : Window
 
     private void ShowPage(string name)
     {
-        foreach (var p in new FrameworkElement[] { PageHome, PageSettings, PageOptStart, PageOptUpdate, PageOptDebloat, PageOptGeral, PageOptPriv, PageOptPower, PageOptNet, PageOptAdv, PageOptMitig, PageOptSvc, PageOptBios, PageOptLook, PageOptGpu, PageOptProfiles, PageOptClean, PageMaint, PageDash, PageSystem, PageSensors, PageGpu, PageGames, PageBottleneck, PageOverlay, PageBench, PageOc, PageInteg, PageLauncher, PageDeals, PageDriver, PageStartup, PageTasks, PageApps, PageUtil, PageUninstall, PageMakerPorts, PageMakerDrv, PageDisks, PageEnergy, PageNet, PageStress })
+        foreach (var p in new FrameworkElement[] { PageHome, PageSettings, PageOptStart, PageOptUpdate, PageOptDebloat, PageOptGeral, PageOptPriv, PageOptPower, PageOptNet, PageOptAdv, PageOptMitig, PageOptSvc, PageOptBios, PageOptLook, PageOptGpu, PageOptProfiles, PageOptClean, PageMaint, PageDash, PageSystem, PageSensors, PageGpu, PageGames, PageBottleneck, PageOverlay, PageBench, PageOc, PageInteg, PageLauncher, PageDeals, PageDriver, PageStartup, PageTasks, PageApps, PageUtil, PageTorrent, PageUninstall, PageMakerPorts, PageMakerDrv, PageDisks, PageEnergy, PageNet, PageStress })
             p.Visibility = p.Name == name ? Visibility.Visible : Visibility.Collapsed;
     }
 

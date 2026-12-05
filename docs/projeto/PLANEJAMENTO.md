@@ -25,7 +25,8 @@ Princípios inegociáveis:
 
 <!-- Formato: - [responsável] descrição — branch -->
 
-_(nada registrado no momento — adicione aqui ao pegar uma tarefa)_
+- [Pedro] Torrent na aba FERRAMENTAS, com MonoTorrent (MIT) — branch `feat/torrent-modulo` (0.24.0, em revisão)
+- [Pedro] Antivírus (Defender) na aba FERRAMENTAS — branch `feat/defender-modulo` (0.23.0, PR #41, em revisão)
 
 ## Backlog / ideias
 
