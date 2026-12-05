@@ -171,7 +171,7 @@ public partial class MainWindow
         foreach (var p in PageCatalog.Pages.Where(p => p.Advanced))
             if (FindName(p.Nav) is RadioButton nav) nav.Visibility = adv ? Visibility.Visible : Visibility.Collapsed;
         // Categoria sem nenhuma página visível some junto.
-        foreach (var group in new[] { "GrpExplode", "GrpMaint", "GrpTweak", "GrpGames", "GrpPerf", "GrpTools", "GrpMaker" })
+        foreach (var group in new[] { "GrpExplode", "GrpMaint", "GrpTweak", "GrpGames", "GrpPerf", "GrpTools" })
             if (FindName(group) is FrameworkElement g && FindName(group + "Items") is Panel items)
             {
                 bool any = items.Children.OfType<RadioButton>().Any(r => r.Visibility == Visibility.Visible);

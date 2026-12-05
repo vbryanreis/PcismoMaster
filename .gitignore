@@ -16,8 +16,6 @@ ResetExplode-dist/
 # Local
 *.log
 
-# Drivers seriais embutidos (MAKER): as DLLs fazem parte dos pacotes assinados
-!Drivers/**
 
 dist/
 artifacts/

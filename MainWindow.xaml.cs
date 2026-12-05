@@ -310,8 +310,6 @@ public partial class MainWindow : Window
             case "PageStartup": ScanStartup(); break;
             case "PageTasks": InitTasks(); break;
             case "PageApps": InitApps(); break;
-            case "PageMakerPorts": ScanUsb(); break;
-            case "PageMakerDrv": InitMakerDrivers(); break;
             case "PageUtil": InitUtil(); break;
             case "PageTorrent": InitTorrent(); break;
             case "PageUninstall": InitUninstall(); break;
@@ -324,7 +322,7 @@ public partial class MainWindow : Window
 
     private void ShowPage(string name)
     {
-        foreach (var p in new FrameworkElement[] { PageHome, PageSettings, PageOptStart, PageOptUpdate, PageOptDebloat, PageOptGeral, PageOptPriv, PageOptPower, PageOptNet, PageOptAdv, PageOptMitig, PageOptSvc, PageOptBios, PageOptLook, PageOptGpu, PageOptProfiles, PageOptClean, PageMaint, PageDash, PageSystem, PageSensors, PageGpu, PageGames, PageBottleneck, PageOverlay, PageBench, PageOc, PageInteg, PageLauncher, PageDeals, PageDriver, PageStartup, PageTasks, PageApps, PageUtil, PageTorrent, PageUninstall, PageMakerPorts, PageMakerDrv, PageDisks, PageEnergy, PageNet, PageStress })
+        foreach (var p in new FrameworkElement[] { PageHome, PageSettings, PageOptStart, PageOptUpdate, PageOptDebloat, PageOptGeral, PageOptPriv, PageOptPower, PageOptNet, PageOptAdv, PageOptMitig, PageOptSvc, PageOptBios, PageOptLook, PageOptGpu, PageOptProfiles, PageOptClean, PageMaint, PageDash, PageSystem, PageSensors, PageGpu, PageGames, PageBottleneck, PageOverlay, PageBench, PageOc, PageInteg, PageLauncher, PageDeals, PageDriver, PageStartup, PageTasks, PageApps, PageUtil, PageTorrent, PageUninstall, PageDisks, PageEnergy, PageNet, PageStress })
             p.Visibility = p.Name == name ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -434,8 +432,6 @@ public partial class MainWindow : Window
         var added = present.Values.Where(d => !_usbPresent.ContainsKey(d.InstanceId)).ToList();
         var removed = _usbPresent.Values.Where(d => !present.ContainsKey(d.InstanceId)).ToList();
         _usbPresent = present;
-        if (PageMakerPorts.IsVisible) ScanUsb();
-        if (PageMakerDrv.IsVisible) RefreshMakerDevices(); // placa plugada/removida: atualiza o diagnóstico
 
         // Pendrives já geram aviso de unidade: não repete com o nome genérico "armazenamento em massa".
         bool volumeJustNow = (DateTime.Now - _lastVolumeEvent).TotalSeconds < 4;
@@ -874,120 +870,12 @@ public partial class MainWindow : Window
 
     // ----- USB e portas COM -----
 
-    private List<UsbDevice> _usb = new();
-
-    private int _usbScan;
-
-    /// <summary>Varre os dispositivos (inclusive os ausentes) e as reservas COM fora da thread da tela.</summary>
-    private async void ScanUsb()
-    {
-        int id = ++_usbScan;
-        List<UsbDevice> devices;
-        (List<int> Reserved, List<int> InUse)? com = null;
-        string? comError = null;
-        try
-        {
-            (devices, com, comError) = await Task.Run(() =>
-            {
-                var d = UsbCleaner.List();
-                try { var (r, u) = UsbCleaner.ComStatus(); return (d, ((List<int>, List<int>)?)(r.ToList(), u.ToList()), (string?)null); }
-                catch (Exception ex) { return (d, null, ex.Message); }
-            });
-        }
-        catch (Exception ex) { UsbResult.Text = $"Não foi possível listar os dispositivos: {ex.Message}"; return; }
-        if (id != _usbScan) return;
-        _usb = devices;
-
-        static bool Relevant(UsbDevice d) => d.Port != null || d.Maker != null;
-        var connected = _usb.Where(d => d.Present && Relevant(d)).ToList();
-        UsbConnected.Text = connected.Count == 0 ? "Nenhuma placa ou porta serial conectada."
-                          : string.Join("\n", connected.Select(d => $"{d.Port ?? "—"} · {d.Name}"));
-
-        var shown = _usb.Where(d => !d.Present && (UsbShowAll.IsChecked == true || Relevant(d))).ToList();
-        UsbList.ItemsSource = shown;
-        int ghosts = _usb.Count(d => !d.Present);
-        UsbSummary.Text = shown.Count == 0
-            ? "Nenhum registro antigo encontrado."
-            : $"{shown.Count} registros antigos na lista ({ghosts} dispositivos ausentes no total).";
-
-        if (com is var (reserved, inUse))
-        {
-            string R(IEnumerable<int> l) => l.Any() ? string.Join(", ", l.Select(n => $"COM{n}")) : "nenhum";
-            UsbComDb.Text = $"{reserved.Count} reservados: {R(reserved)}\nEm uso agora: {R(inUse)}";
-        }
-        else UsbComDb.Text = comError ?? "";
-        BtnComDbRestore.IsEnabled = _settings.ComDbBackup != null;
-    }
-
-    private void BtnUsbScan_Click(object sender, RoutedEventArgs e) => ScanUsb();
-    private void UsbShowAll_Changed(object sender, RoutedEventArgs e) { if (UsbList != null) ScanUsb(); }
-
     private bool RequireAdmin()
     {
         if (SensorMonitor.IsElevated) return true;
         MessageBox.Show("Esta ação precisa do PcismoMaster aberto como administrador.", "PcismoMaster",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
         return false;
-    }
-
-    private async void BtnUsbRemove_Click(object sender, RoutedEventArgs e)
-    {
-        var sel = _usb.Where(d => d.Selected && !d.Present).ToList();
-        if (sel.Count == 0) { UsbResult.Text = "Nenhum registro selecionado."; return; }
-        if (!RequireAdmin()) return;
-        string names = string.Join("\n", sel.Take(12).Select(d => $"  • {d.Name}{(d.Port != null ? "" : $" ({d.Class})")}"))
-                       + (sel.Count > 12 ? $"\n  … e mais {sel.Count - 12}" : "");
-        var r = MessageBox.Show($"Remover {sel.Count} registros de dispositivos que não estão conectados?\n\n{names}\n\n" +
-                                "Se plugar algum deles de novo, o Windows reinstala automaticamente.",
-                                "MAKER", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (r != MessageBoxResult.Yes) return;
-
-        BtnUsbRemove.IsEnabled = false;
-        UsbResult.Text = "Removendo…";
-        var (removed, failed) = await Task.Run(() => UsbCleaner.Remove(sel.Select(d => d.InstanceId)));
-        BtnUsbRemove.IsEnabled = true;
-        UsbResult.Text = $"{removed} registros removidos." +
-                         (failed.Count > 0 ? $" Não removidos: {string.Join("; ", failed.Take(5))}" : "") +
-                         " Para liberar os números COM que eles prendiam, use \"Liberar números COM presos\".";
-        ScanUsb();
-    }
-
-    private void BtnComDb_Click(object sender, RoutedEventArgs e)
-    {
-        if (!RequireAdmin()) return;
-        var (reserved, inUse) = UsbCleaner.ComStatus();
-        var freed = reserved.Except(inUse).ToList();
-        if (freed.Count == 0) { UsbResult.Text = "Nenhum número COM preso: todos os reservados estão em uso."; return; }
-        var r = MessageBox.Show($"Liberar {freed.Count} números COM presos por dispositivos que não estão conectados?\n\n" +
-                                $"Liberados: {string.Join(", ", freed.Select(n => $"COM{n}"))}\n" +
-                                $"Mantidos (em uso): {(inUse.Count > 0 ? string.Join(", ", inUse.Select(n => $"COM{n}")) : "nenhum")}\n\n" +
-                                "A próxima placa plugada vai receber um número baixo (COM3, COM4…). " +
-                                "O valor atual fica guardado para \"Desfazer liberação\".",
-                                "MAKER", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (r != MessageBoxResult.Yes) return;
-        try
-        {
-            var old = UsbCleaner.RebuildComDb();
-            _settings.ComDbBackup ??= old; // guarda o original da primeira vez
-            _settings.Save();
-            UsbResult.Text = $"Liberados: {string.Join(", ", freed.Select(n => $"COM{n}"))}. Plugue a placa de novo para ela pegar um número baixo.";
-        }
-        catch (Exception ex) { UsbResult.Text = $"Falhou: {ex.Message}"; }
-        ScanUsb();
-    }
-
-    private void BtnComDbRestore_Click(object sender, RoutedEventArgs e)
-    {
-        if (_settings.ComDbBackup == null || !RequireAdmin()) return;
-        try
-        {
-            UsbCleaner.RestoreComDb(_settings.ComDbBackup);
-            _settings.ComDbBackup = null;
-            _settings.Save();
-            UsbResult.Text = "Reservas de números COM restauradas para como estavam.";
-        }
-        catch (Exception ex) { UsbResult.Text = $"Falhou: {ex.Message}"; }
-        ScanUsb();
     }
 
     // ---------------- BENCH: benchmarks de jogo ----------------

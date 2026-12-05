@@ -2,6 +2,13 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.28.0
+
+- **Grupo MAKER removido** (Portas COM e Drivers seriais, com a instalação da Arduino IDE e os drivers CH340, CP210x e FTDI embutidos). Não era usado pelos colaboradores e pesava no programa.
+- Com a pasta de drivers embutidos saiu do .exe, o programa fica mais leve. O código de USB que avisa quando um dispositivo é conectado ou removido continua.
+- O menu lateral ficou com MASTER, MANUTENÇÃO, TWEAKING, JOGOS, DESEMPENHO e FERRAMENTAS.
+- Documentação do projeto atualizada sem o MAKER.
+
 ## 0.27.0
 
 - **Tabela de atributos S.M.A.R.T. nos Discos**, no estilo do CrystalDiskInfo. Em cada disco SATA/ATA, uma seção expansível mostra ID, nome, valor atual, pior, limite do fabricante, valor bruto e estado (OK, Atenção ou Ruim).

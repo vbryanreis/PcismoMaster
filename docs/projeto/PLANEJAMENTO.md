@@ -4,7 +4,7 @@
 
 ## Visão do produto
 
-PcismoMaster é um aplicativo **Windows** (WPF / .NET 8) para diagnóstico, monitoramento e otimização de PC, derivado do **ResetExplode** e incorporando funções do **Ultimate**. A interface principal é a herdada do PcismoMaster; as funções do Ultimate entram na navegação **abaixo de MAKER**, no grupo **OTIMIZAÇÃO** — sem recriar uma central separada.
+PcismoMaster é um aplicativo **Windows** (WPF / .NET 8) para diagnóstico, monitoramento e otimização de PC, derivado do **ResetExplode** e incorporando funções do **Ultimate**. A interface principal é a herdada do PcismoMaster; as funções do Ultimate entram na navegação **abaixo de FERRAMENTAS**, no grupo **OTIMIZAÇÃO** — sem recriar uma central separada.
 
 Princípios inegociáveis:
 
@@ -15,9 +15,9 @@ Princípios inegociáveis:
 ## Pronto (resumo — detalhes no CHANGELOG)
 
 - Interface de hardware/diagnóstico da base ResetExplode, abertura rápida com carregamento em paralelo.
-- Abas/grupos: JOGOS, DESEMPENHO, FERRAMENTAS, MAKER e OTIMIZAÇÃO.
+- Abas/grupos: JOGOS, DESEMPENHO, FERRAMENTAS e OTIMIZAÇÃO.
 - OTIMIZAÇÃO → sub-aba **Inicialização do Windows** → **Windows Update** (pausar por 365 dias, restaurar valores anteriores com aviso quando não há backup, abrir configurações).
-- MAKER com drivers seriais oficiais embutidos; DRIVER (NVIDIA/AMD); overlay personalizável sobre jogos; benchmarks (inclusive ray tracing DXR 1.1).
+- DRIVER (NVIDIA/AMD); overlay personalizável sobre jogos; benchmarks (inclusive ray tracing DXR 1.1).
 - Executável único autocontido + release automática por tag no GitHub Actions.
 - Motor de backup/restauração do registro com testes de falha.
 

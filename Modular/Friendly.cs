@@ -15,7 +15,7 @@ public static class FriendlyText
         ["ULTIMATE"] = "Ultimate", ["ARDUINO"] = "Arduino", ["WINGET"] = "winget", ["DIRECTX"] = "DirectX", ["NVME"] = "NVMe", ["REBAR"] = "ReBAR",
         ["MMAGENT"] = "MMAgent", ["IPV4"] = "IPv4", ["IPV6"] = "IPv6", ["ICUE"] = "iCUE", ["AFTERBURNER"] = "Afterburner", ["RIVATUNER"] = "RivaTuner",
         ["MHZ"] = "MHz", ["GHZ"] = "GHz", ["HZ"] = "Hz", ["MV"] = "mV", ["WI-FI"] = "Wi-Fi", ["BLUETOOTH"] = "Bluetooth", ["PCIE"] = "PCIe",
-        ["GOG"] = "GOG", ["MAX"] = "máx.", ["MIN"] = "min", ["MAKER"] = "Maker", ["INSPECTOR"] = "Inspector", ["PROFILE"] = "Profile",
+        ["GOG"] = "GOG", ["MAX"] = "máx.", ["MIN"] = "min", ["INSPECTOR"] = "Inspector", ["PROFILE"] = "Profile",
         ["YT-DLP"] = "yt-dlp", ["FFMPEG"] = "ffmpeg", ["QOS"] = "QoS", ["GAME"] = "Game", ["BAR"] = "Bar",
     };
 
@@ -115,8 +115,6 @@ public static class PageCatalog
         new("NavTasks", "Tarefas agendadas", "FERRAMENTAS", "O que o Windows e os programas rodam sozinhos: executar, desligar ou apagar.", "tarefas agendadas agendador schtasks task scheduler atualizador", true, ""),
         new("NavInteg", "Integrações", "FERRAMENTAS", "Iluminação RGB e programas de terceiros.", "rgb icue iluminacao integracao", true, ""),
         new("NavUtil", "Utilidades", "FERRAMENTAS", "Baixar vídeos e achar arquivos na hora.", "baixar video youtube buscar arquivo finder", false, ""),
-        new("NavMakerPorts", "Portas", "MAKER", "Portas USB/serial de Arduino e ESP.", "arduino esp serial com porta", true, ""),
-        new("NavMakerDrv", "Drivers seriais", "MAKER", "Drivers CH340, CP210x e FTDI.", "ch340 cp210x ftdi driver serial", true, ""),
     };
 
     public static readonly HomeTask[] Tasks =

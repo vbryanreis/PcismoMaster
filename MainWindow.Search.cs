@@ -118,13 +118,12 @@ public partial class MainWindow
         new("JOGOS", "Seus jogos, promoções, FPS estimado e overlay.", "NavLauncher", "", "ChartGpu"),
         new("DESEMPENHO", "Benchmark, stress test e overclock.", "NavBench", "", "TempHot"),
         new("FERRAMENTAS", "Inicialização, apps, desinstalar e utilidades.", "NavStartup", "", "Accent"),
-        new("MAKER", "Portas e drivers seriais para Arduino e ESP.", "NavMakerPorts", "", "AccentCyan"),
     };
 
     /// <summary>Deixa aberto só o grupo da página atual; os outros recolhem para o menu ficar curto.</summary>
     private void CollapseOtherGroups(ToggleButton keep)
     {
-        foreach (var g in new[] { GrpExplode, GrpMaint, GrpTweak, GrpGames, GrpPerf, GrpTools, GrpMaker })
+        foreach (var g in new[] { GrpExplode, GrpMaint, GrpTweak, GrpGames, GrpPerf, GrpTools })
             if (g != keep) g.IsChecked = false;
     }
 
@@ -132,7 +131,7 @@ public partial class MainWindow
     private static readonly (string Group, string Key)[] GroupIconColors =
     {
         ("MASTER", "ChartGpu"), ("MANUTENÇÃO", "AccentCyan"), ("TWEAKING", "TempHot"), ("JOGOS", "Accent"),
-        ("DESEMPENHO", "TempWarn"), ("FERRAMENTAS", "TempCool"), ("MAKER", "NavHover"),
+        ("DESEMPENHO", "TempWarn"), ("FERRAMENTAS", "TempCool")
     };
 
     /// <summary>Pinta o ícone de cada item do menu com a cor do seu grupo. Itens sem ícone (Início, Visão geral) ficam como estão.</summary>
