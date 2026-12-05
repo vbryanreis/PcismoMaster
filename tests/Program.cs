@@ -739,6 +739,30 @@ Test("Torrent: speed and progress are readable and clamped", () => {
     Assert(TorrentCore.FormatProgress(2.0).StartsWith("100"));
     Assert(TorrentCore.FormatProgress(double.NaN).StartsWith("0"));
 });
+Test("SMART: the ATA attribute table is parsed, raw values are little-endian and status follows the thresholds", () => {
+    static byte[] Table(params (int id, int cur, int worst, long raw)[] e)
+    {
+        var b = new byte[2 + 30 * 12];
+        b[0] = 0x10;
+        for (int i = 0; i < e.Length; i++)
+        {
+            int o = 2 + i * 12;
+            b[o] = (byte)e[i].id; b[o + 3] = (byte)e[i].cur; b[o + 4] = (byte)e[i].worst;
+            for (int k = 0; k < 6; k++) b[o + 5 + k] = (byte)(e[i].raw >> (8 * k));
+        }
+        return b;
+    }
+    var temp = ResetExplode.Modular.SmartTable.Parse(Table((194, 100, 90, 42)), null);
+    Assert(temp.Count == 1 && temp[0].Raw == 42 && temp[0].Status == ResetExplode.Modular.SmartTable.Ok && temp[0].Name == "Temperatura");
+    Assert(ResetExplode.Modular.SmartTable.Parse(Table((241, 100, 100, 0x010203)), null)[0].Raw == 0x010203);
+    Assert(ResetExplode.Modular.SmartTable.Parse(Table((5, 100, 100, 8)), null)[0].Status == ResetExplode.Modular.SmartTable.Caution);
+    var thr = new byte[2 + 30 * 12];
+    thr[0] = 0x10; thr[2] = 9; thr[3] = 10; // limite 10 para o atributo 9 (horas ligado)
+    var bad = ResetExplode.Modular.SmartTable.Parse(Table((9, 5, 100, 1000)), thr)[0];
+    Assert(bad.Status == ResetExplode.Modular.SmartTable.Bad && bad.Threshold == 10);
+    Assert(ResetExplode.Modular.SmartTable.Parse(null, null).Count == 0);
+    Assert(ResetExplode.Modular.SmartTable.Parse(Table(), null).Count == 0); // entradas com ID 0 são vazias
+});
 Console.WriteLine($"{passed} tests passed. No production tweaks applied.");
 Directory.Delete(temp, true);
 

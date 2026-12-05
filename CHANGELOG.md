@@ -2,6 +2,13 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.27.0
+
+- **Tabela de atributos S.M.A.R.T. nos Discos**, no estilo do CrystalDiskInfo. Em cada disco SATA/ATA, uma seção expansível mostra ID, nome, valor atual, pior, limite do fabricante, valor bruto e estado (OK, Atenção ou Ruim).
+- Um atributo que passa do limite do fabricante deixa o disco como crítico; setores realocados, pendentes ou não corrigíveis deixam em atenção.
+- Só leitura: o programa não grava nada no disco. NVMe e USB não expõem essa tabela ao Windows, então ficam só com os dados da API de armazenamento, como antes.
+- Testes do leitor da tabela com dados sintéticos (ordem dos bytes, estados e limites).
+
 ## 0.26.0
 
 - **Nova cara do tema atual** (o Legacy não muda):

@@ -920,6 +920,60 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
+                                            <!-- Tabela de atributos S.M.A.R.T., no estilo do CrystalDiskInfo: ID, nome, atual, pior, limite, bruto e estado -->
+                                            <Expander Header="Tabela de atributos S.M.A.R.T." Margin="0,14,0,0"
+                                                      Visibility="{Binding HasAttributes, Converter={StaticResource BoolVis}}">
+                                                <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                                                    <StackPanel>
+                                                        <Grid Margin="0,0,0,6">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="56"/><ColumnDefinition Width="*"/><ColumnDefinition Width="64"/>
+                                                                <ColumnDefinition Width="64"/><ColumnDefinition Width="70"/><ColumnDefinition Width="120"/><ColumnDefinition Width="90"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="ID" Grid.Column="0" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                            <TextBlock Text="NOME" Grid.Column="1" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                            <TextBlock Text="ATUAL" Grid.Column="2" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                            <TextBlock Text="PIOR" Grid.Column="3" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                            <TextBlock Text="LIMITE" Grid.Column="4" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                            <TextBlock Text="BRUTO" Grid.Column="5" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                            <TextBlock Text="ESTADO" Grid.Column="6" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11"/>
+                                                        </Grid>
+                                                        <ItemsControl ItemsSource="{Binding Attributes}">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <Grid Margin="0,3">
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="56"/><ColumnDefinition Width="*"/><ColumnDefinition Width="64"/>
+                                                                            <ColumnDefinition Width="64"/><ColumnDefinition Width="70"/><ColumnDefinition Width="120"/><ColumnDefinition Width="90"/>
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <TextBlock Text="{Binding Id}" Grid.Column="0" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                                        <TextBlock Text="{Binding Name}" Grid.Column="1" TextTrimming="CharacterEllipsis" FontSize="12"/>
+                                                                        <TextBlock Text="{Binding Current}" Grid.Column="2" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                                        <TextBlock Text="{Binding Worst}" Grid.Column="3" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                                        <TextBlock Text="{Binding Threshold}" Grid.Column="4" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                                        <TextBlock Text="{Binding Raw}" Grid.Column="5" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                                        <TextBlock Text="{Binding Status}" Grid.Column="6" FontWeight="SemiBold" FontSize="12">
+                                                                            <TextBlock.Style>
+                                                                                <Style TargetType="TextBlock">
+                                                                                    <Setter Property="Foreground" Value="{DynamicResource ChartGpu}"/>
+                                                                                    <Style.Triggers>
+                                                                                        <DataTrigger Binding="{Binding Status}" Value="Atenção">
+                                                                                            <Setter Property="Foreground" Value="{DynamicResource TempWarn}"/>
+                                                                                        </DataTrigger>
+                                                                                        <DataTrigger Binding="{Binding Status}" Value="Ruim">
+                                                                                            <Setter Property="Foreground" Value="{DynamicResource TempCrit}"/>
+                                                                                        </DataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </TextBlock.Style>
+                                                                        </TextBlock>
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </ScrollViewer>
+                                            </Expander>
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
