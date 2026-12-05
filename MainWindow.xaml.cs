@@ -137,6 +137,7 @@ public partial class MainWindow : Window
         FlatIcons.ApplyToNav(GrpTweakItems.Parent as Panel ?? GrpTweakItems);
         SetupTweakSteps();
         InitNavTooltips();
+        ColorNavIcons();
 
         StateChanged += (_, _) =>
         {

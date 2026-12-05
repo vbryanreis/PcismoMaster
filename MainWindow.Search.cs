@@ -128,6 +128,26 @@ public partial class MainWindow
             if (g != keep) g.IsChecked = false;
     }
 
+    /// <summary>Cor do ícone de cada grupo do menu, como os blocos coloridos do painel de referência.</summary>
+    private static readonly (string Group, string Key)[] GroupIconColors =
+    {
+        ("MASTER", "ChartGpu"), ("MANUTENÇÃO", "AccentCyan"), ("TWEAKING", "TempHot"), ("JOGOS", "Accent"),
+        ("DESEMPENHO", "TempWarn"), ("FERRAMENTAS", "TempCool"), ("MAKER", "NavHover"),
+    };
+
+    /// <summary>Pinta o ícone de cada item do menu com a cor do seu grupo. Itens sem ícone (Início, Visão geral) ficam como estão.</summary>
+    private void ColorNavIcons()
+    {
+        if (ThemeManager.Legacy) return; // o tema Legacy fica como estava
+        foreach (var p in PageCatalog.Pages)
+        {
+            var key = GroupIconColors.FirstOrDefault(g => g.Group == p.Group).Key;
+            if (key == null || FindName(p.Nav) is not RadioButton r || r.Content is not StackPanel sp) continue;
+            if (sp.Children.OfType<TextBlock>().FirstOrDefault() is { } icon && icon.FontFamily?.Source?.Contains("Fluent", StringComparison.OrdinalIgnoreCase) == true)
+                icon.Foreground = (Brush)FindResource(key);
+        }
+    }
+
     /// <summary>Ao passar o mouse sobre um item do menu, mostra o que a página faz (a mesma descrição do catálogo da busca).</summary>
     private void InitNavTooltips()
     {
