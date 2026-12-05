@@ -2,6 +2,11 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.25.0
+
+- **Trilha no topo**: a barra de título mostra onde você está, como `TWEAKING › Privacidade`, com o grupo em roxo e a página em destaque.
+- **Busca de funções na barra de cima**, disponível em qualquer tela: digite e veja as páginas que batem; Enter abre a primeira, Esc limpa. Usa o mesmo catálogo da busca do Início (nome, descrição e palavras-chave) e respeita o modo Simples/Avançado.
+
 ## 0.22.1
 
 - O overlay ignora eventos de teste do DirectX e conta uma única cadeia de apresentação por jogo para evitar FPS duplicado.

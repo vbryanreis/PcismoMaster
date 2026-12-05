@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         ThemeManager.UseLegacy(_settings.LegacyTheme); // antes do InitializeComponent: os estilos são lidos ao montar a janela
         InitializeComponent();
         ApplyLegacyChrome();
+        InitTopSearch();
         // Versão exibida no menu lateral lida do próprio assembly (fonte: <Version> em PcismoMaster.csproj)
         SideVersion.Text = "v" + (System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.2.5");
         LoadCustomColors();
@@ -282,9 +283,9 @@ public partial class MainWindow : Window
             && FindName(items[..^5]) is System.Windows.Controls.Primitives.ToggleButton group)
         {
             group.IsChecked = true;
-            name = $"{group.Content} · {name}";
+            SetBreadcrumb(group.Content?.ToString() ?? "", name);
         }
-        TitlePage.Text = PageTitle(name);
+        else SetBreadcrumb("", name);
         UpdatePageHelp(item.Name);
 
         if (page != "PageUtil") LeaveFinder();

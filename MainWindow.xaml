@@ -129,7 +129,7 @@
                 <Rectangle x:Name="TitleSep" Width="1" Fill="{DynamicResource Line}" Margin="18,0,18,0"/>
                 <TextBlock x:Name="TitlePage" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="10.5" VerticalAlignment="Center"/>
             </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
+            <StackPanel x:Name="TitleActions" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
                         WindowChrome.IsHitTestVisibleInChrome="True">
                 <Button x:Name="BtnMode" Style="{StaticResource ModeButton}" Click="Mode_Click" Margin="0,0,10,0" VerticalAlignment="Center"
                         ToolTip="Simples mostra só o essencial e seguro. Avançado mostra tudo (sensores, overclock, scripts, ajustes técnicos)."/>

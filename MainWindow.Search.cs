@@ -1,0 +1,118 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using ResetExplode.Modular;
+
+namespace ResetExplode;
+
+/// <summary>
+/// Barra superior: a trilha "GRUPO › página" (onde estou) e uma busca de funções que vale em qualquer tela.
+/// Enter ou clique abre o resultado; Esc limpa.
+/// </summary>
+public partial class MainWindow
+{
+    private TextBox? _topSearch;
+    private Popup? _topPopup;
+    private StackPanel? _topResults;
+
+    /// <summary>Mostra a trilha na barra de título: grupo em roxo e a página em destaque (no tema Legacy, só o nome, como antes).</summary>
+    private void SetBreadcrumb(string group, string page)
+    {
+        if (group.Length == 0 || ThemeManager.Legacy)
+        {
+            TitlePage.Text = PageTitle(page);
+            return;
+        }
+        TitlePage.Inlines.Clear();
+        TitlePage.Inlines.Add(new Run(group) { Foreground = (Brush)FindResource("Accent"), FontWeight = FontWeights.SemiBold });
+        TitlePage.Inlines.Add(new Run("  ›  ") { Foreground = (Brush)FindResource("Faint") });
+        TitlePage.Inlines.Add(new Run(PageTitle(page)) { Foreground = (Brush)FindResource("Fg"), FontWeight = FontWeights.SemiBold });
+    }
+
+    /// <summary>Cria a busca do topo e a coloca antes dos botões da janela. Chamado uma vez, depois do InitializeComponent.</summary>
+    private void InitTopSearch()
+    {
+        if (_topSearch != null) return;
+
+        _topSearch = new TextBox
+        {
+            Tag = "Buscar função…",
+            Width = 230,
+            Height = 28,
+            FontSize = 12,
+            Margin = new Thickness(0, 0, 12, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center,
+            ToolTip = "Procura qualquer função do app. Enter abre a primeira; Esc limpa."
+        };
+        _topResults = new StackPanel();
+        _topPopup = new Popup
+        {
+            PlacementTarget = _topSearch,
+            Placement = PlacementMode.Bottom,
+            StaysOpen = false,
+            Width = 360,
+            AllowsTransparency = true,
+            Child = new Border
+            {
+                Background = (Brush)FindResource("Panel"),
+                BorderBrush = (Brush)FindResource("Line"),
+                BorderThickness = new Thickness(1),
+                Padding = new Thickness(6),
+                Child = _topResults
+            }
+        };
+
+        _topSearch.TextChanged += (_, _) => ShowTopResults(_topSearch.Text);
+        _topSearch.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter && PageCatalog.Search(_topSearch.Text, Advanced).FirstOrDefault() is { } first)
+                OpenFromTop(first.Nav);
+            else if (e.Key == Key.Escape)
+            {
+                _topSearch.Text = "";
+                _topPopup.IsOpen = false;
+            }
+        };
+
+        TitleActions.Children.Insert(0, _topSearch);
+    }
+
+    private void ShowTopResults(string query)
+    {
+        if (_topResults == null || _topPopup == null) return;
+        _topResults.Children.Clear();
+        if (query.Trim().Length == 0)
+        {
+            _topPopup.IsOpen = false;
+            return;
+        }
+
+        var found = PageCatalog.Search(query, Advanced).Take(8).ToList();
+        if (found.Count == 0)
+        {
+            _topResults.Children.Add(new TextBlock { Text = "Nada encontrado. Tente outra palavra.", Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(6) });
+        }
+        foreach (var p in found)
+        {
+            var row = new StackPanel { Margin = new Thickness(6, 5, 6, 5), Cursor = Cursors.Hand, Background = Brushes.Transparent };
+            row.Children.Add(new TextBlock { Text = p.Title, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Fg") });
+            if (p.Group.Length > 0)
+                row.Children.Add(new TextBlock { Text = p.Group, FontSize = 10.5, Foreground = (Brush)FindResource("Muted") });
+            string nav = p.Nav;
+            row.MouseLeftButtonUp += (_, _) => OpenFromTop(nav);
+            _topResults.Children.Add(row);
+        }
+        _topPopup.IsOpen = true;
+    }
+
+    private void OpenFromTop(string nav)
+    {
+        if (_topPopup != null) _topPopup.IsOpen = false;
+        if (_topSearch != null) _topSearch.Text = "";
+        GoTo(nav);
+    }
+}
