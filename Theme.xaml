@@ -5,23 +5,23 @@
     <!-- ===== Paleta: preto/grafite neutro, linhas finas e destaque monocromático (branco no escuro, preto no claro) =====
          Estilo de "suíte técnica": cantos retos, rótulos em mono e CAIXA ALTA, grade de cartões com bordas de 1 px.
          (ThemeManager troca estes pincéis no modo claro; os valores aqui são os do modo escuro) -->
-    <SolidColorBrush x:Key="Bg" Color="#0E0E10"/>
-    <SolidColorBrush x:Key="Panel" Color="#0A0A0B"/>
-    <SolidColorBrush x:Key="Card" Color="#131315"/>
-    <SolidColorBrush x:Key="Hover" Color="#1C1C20"/>
-    <SolidColorBrush x:Key="Line" Color="#26262B"/>
-    <SolidColorBrush x:Key="LineStrong" Color="#3A3A41"/>
-    <SolidColorBrush x:Key="Fg" Color="#ECECEE"/>
-    <SolidColorBrush x:Key="Muted" Color="#9A9AA2"/>
-    <SolidColorBrush x:Key="Faint" Color="#66666E"/>
-    <SolidColorBrush x:Key="Ink" Color="#0E0E10"/>
-    <SolidColorBrush x:Key="ThumbBrush" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="ThumbHover" Color="#4A4A52"/>
-    <SolidColorBrush x:Key="ThumbDrag" Color="#7A7A84"/>
+    <SolidColorBrush x:Key="Bg" Color="#2B2D33"/>
+    <SolidColorBrush x:Key="Panel" Color="#22242A"/>
+    <SolidColorBrush x:Key="Card" Color="#3A3D45"/>
+    <SolidColorBrush x:Key="Hover" Color="#464A54"/>
+    <SolidColorBrush x:Key="Line" Color="#42464F"/>
+    <SolidColorBrush x:Key="LineStrong" Color="#5A5F6A"/>
+    <SolidColorBrush x:Key="Fg" Color="#F1F2F4"/>
+    <SolidColorBrush x:Key="Muted" Color="#A4A8B2"/>
+    <SolidColorBrush x:Key="Faint" Color="#7D818B"/>
+    <SolidColorBrush x:Key="Ink" Color="#2B2D33"/>
+    <SolidColorBrush x:Key="ThumbBrush" Color="#4A4E58"/>
+    <SolidColorBrush x:Key="ThumbHover" Color="#5E636E"/>
+    <SolidColorBrush x:Key="ThumbDrag" Color="#7A7F8A"/>
 
     <!-- Destaque sólido (os nomes "Gradient" ficaram por compatibilidade): botão principal, chip marcado, interruptor ligado -->
-    <SolidColorBrush x:Key="AccentGradient" Color="#ECECEE"/>
-    <SolidColorBrush x:Key="AccentGradientV" Color="#ECECEE"/>
+    <SolidColorBrush x:Key="AccentGradient" Color="#2F9AE0"/>
+    <SolidColorBrush x:Key="AccentGradientV" Color="#2F9AE0"/>
     <SolidColorBrush x:Key="AccentCyan" Color="#5FB3D9"/>
     <SolidColorBrush x:Key="AccentSoft" Color="#1A7C9CFF"/>
     <!-- Etiquetas de status (contorno + texto): azul = disponível/informação, âmbar = atenção/atualização, verde = aplicado -->
@@ -48,7 +48,7 @@
         <Setter Property="TextElement.FontSize" Value="10"/>
         <Setter Property="TextElement.FontWeight" Value="SemiBold"/>
     </Style>
-    <SolidColorBrush x:Key="OnAccent" Color="#0E0E10"/>
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
     <local:UpperCaseConverter x:Key="UpperCase"/>
     <DataTemplate x:Key="UpperText">
         <TextBlock Text="{Binding Converter={StaticResource UpperCase}}"/>
@@ -75,18 +75,18 @@
     </Style>
 
     <!-- Cantos: os tokens R* valem 0 aqui (cantos retos); o tema Legacy (ThemeLegacy.xaml) devolve os arredondados da 0.12.0 -->
-    <CornerRadius x:Key="R3">0</CornerRadius>
-    <CornerRadius x:Key="R4">0</CornerRadius>
-    <CornerRadius x:Key="R6">0</CornerRadius>
-    <CornerRadius x:Key="R8">0</CornerRadius>
-    <CornerRadius x:Key="R10">0</CornerRadius>
-    <CornerRadius x:Key="R11">0</CornerRadius>
-    <CornerRadius x:Key="R12">0</CornerRadius>
-    <CornerRadius x:Key="R12_12_0_0">0</CornerRadius>
-    <CornerRadius x:Key="R14">0</CornerRadius>
-    <CornerRadius x:Key="R16">0</CornerRadius>
-    <CornerRadius x:Key="R17">0</CornerRadius>
-    <CornerRadius x:Key="R18">0</CornerRadius>
+    <CornerRadius x:Key="R3">3</CornerRadius>
+    <CornerRadius x:Key="R4">4</CornerRadius>
+    <CornerRadius x:Key="R6">6</CornerRadius>
+    <CornerRadius x:Key="R8">8</CornerRadius>
+    <CornerRadius x:Key="R10">10</CornerRadius>
+    <CornerRadius x:Key="R11">10</CornerRadius>
+    <CornerRadius x:Key="R12">12</CornerRadius>
+    <CornerRadius x:Key="R12_12_0_0">12,12,0,0</CornerRadius>
+    <CornerRadius x:Key="R14">14</CornerRadius>
+    <CornerRadius x:Key="R16">16</CornerRadius>
+    <CornerRadius x:Key="R17">16</CornerRadius>
+    <CornerRadius x:Key="R18">18</CornerRadius>
 
     <FontFamily x:Key="Mono">Cascadia Mono, Consolas</FontFamily>
     <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
@@ -145,7 +145,7 @@
         <Setter Property="Background" Value="{DynamicResource Card}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource R12}"/>
         <Setter Property="Padding" Value="20"/>
     </Style>
     <!-- Textos de botão e chip: o que foi escrito em CAIXA ALTA aparece como frase ("Remover os marcados"), mantendo siglas -->
@@ -171,7 +171,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" Padding="{TemplateBinding Padding}">
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource R8}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter ContentTemplateSelector="{StaticResource UpperSelector}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -279,7 +279,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <!-- "Pílula" arredondada no item selecionado, como no painel de referência -->
-                    <Border x:Name="bg" Background="Transparent" Height="38" CornerRadius="0">
+                    <Border x:Name="bg" Background="Transparent" Height="38" CornerRadius="{DynamicResource R10}">
                         <Grid>
                             <!-- Barrinha no degradê do ícone marcando a aba aberta -->
                             <Border x:Name="bar" Width="3" Height="18" CornerRadius="0" HorizontalAlignment="Left" Margin="4,0,0,0"

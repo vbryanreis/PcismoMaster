@@ -15,7 +15,7 @@ public static class FriendlyText
         ["ULTIMATE"] = "Ultimate", ["ARDUINO"] = "Arduino", ["WINGET"] = "winget", ["DIRECTX"] = "DirectX", ["NVME"] = "NVMe", ["REBAR"] = "ReBAR",
         ["MMAGENT"] = "MMAgent", ["IPV4"] = "IPv4", ["IPV6"] = "IPv6", ["ICUE"] = "iCUE", ["AFTERBURNER"] = "Afterburner", ["RIVATUNER"] = "RivaTuner",
         ["MHZ"] = "MHz", ["GHZ"] = "GHz", ["HZ"] = "Hz", ["MV"] = "mV", ["WI-FI"] = "Wi-Fi", ["BLUETOOTH"] = "Bluetooth", ["PCIE"] = "PCIe",
-        ["GOG"] = "GOG", ["MAX"] = "máx.", ["MIN"] = "min", ["MAKER"] = "Maker", ["INSPECTOR"] = "Inspector", ["PROFILE"] = "Profile",
+        ["GOG"] = "GOG", ["MAX"] = "máx.", ["MIN"] = "min", ["INSPECTOR"] = "Inspector", ["PROFILE"] = "Profile",
         ["YT-DLP"] = "yt-dlp", ["FFMPEG"] = "ffmpeg", ["QOS"] = "QoS", ["GAME"] = "Game", ["BAR"] = "Bar",
     };
 
@@ -83,6 +83,7 @@ public static class PageCatalog
         new("NavEnergy", "Energia", "MASTER", "Bateria e plano de energia.", "bateria energia plano notebook", true, ""),
         new("NavNet", "Rede", "MASTER", "Velocidade da rede, ping e adaptadores.", "internet rede ping wifi", true, ""),
         new("NavMaint", "Reparos do Windows", "MANUTENÇÃO", "Consertar o Windows (SFC, DISM), limpar arquivos e revisão semanal.", "reparo consertar sfc dism limpeza manutencao lento erro", false, ""),
+        new("NavTorrent", "Torrent", "FERRAMENTAS", "Baixar por link magnet ou arquivo .torrent, direto no PcismoMaster, com pausar, retomar e remover.", "torrent magnet baixar download p2p bittorrent arquivo", false, ""),
         new("NavSettings", "Configurações", "", "Procurar atualização do programa, trocar o idioma (português, inglês ou espanhol), o tema (atual ou Legacy) e as cores de textos, fundo e ícones.", "configuracoes configuracao ajustes idioma lingua ingles espanhol english espanol tema legacy antigo cores cor texto fundo icones atualizar atualizacao versao", false, ""),
         new("NavOptUpdate", "Windows Update", "TWEAKING", "Atualizações que faltam instalar, se têm problema conhecido, e bloqueio de drivers ou do Update inteiro.", "windows update atualizacao atualizacoes kb bloquear drivers problema conhecido hotfix", false, ""),
         new("NavOptStart", "Começar aqui", "TWEAKING", "Passo a passo depois de formatar: as abas do TWEAKING na ordem, e o atalho que aplica o pacote completo de uma vez.", "comecar inicio passo a passo formatacao formatar windows novo instalar boost completo pos instalacao ordem", false, ""),
@@ -114,8 +115,6 @@ public static class PageCatalog
         new("NavTasks", "Tarefas agendadas", "FERRAMENTAS", "O que o Windows e os programas rodam sozinhos: executar, desligar ou apagar.", "tarefas agendadas agendador schtasks task scheduler atualizador", true, ""),
         new("NavInteg", "Integrações", "FERRAMENTAS", "Iluminação RGB e programas de terceiros.", "rgb icue iluminacao integracao", true, ""),
         new("NavUtil", "Utilidades", "FERRAMENTAS", "Baixar vídeos e achar arquivos na hora.", "baixar video youtube buscar arquivo finder", false, ""),
-        new("NavMakerPorts", "Portas", "MAKER", "Portas USB/serial de Arduino e ESP.", "arduino esp serial com porta", true, ""),
-        new("NavMakerDrv", "Drivers seriais", "MAKER", "Drivers CH340, CP210x e FTDI.", "ch340 cp210x ftdi driver serial", true, ""),
     };
 
     public static readonly HomeTask[] Tasks =

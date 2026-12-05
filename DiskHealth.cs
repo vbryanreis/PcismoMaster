@@ -1,6 +1,7 @@
 using System.Management;
 using System.Text.RegularExpressions;
 using LibreHardwareMonitor.Hardware;
+using ResetExplode.Modular;
 
 namespace ResetExplode;
 
@@ -27,6 +28,9 @@ public sealed class DiskHealthCard
     public bool IsAlert => Verdict != DiskVerdict.Good;
     public string Reasons { get; init; } = "";
     public List<KeyValuePair<string, string>> Metrics { get; init; } = new();
+    /// <summary>Tabela de atributos S.M.A.R.T. (como no CrystalDiskInfo). Vazia em discos NVMe e USB, que não expõem essa tabela ao Windows.</summary>
+    public List<SmartAttribute> Attributes { get; init; } = new();
+    public bool HasAttributes => Attributes.Count > 0;
 }
 
 /// <summary>
@@ -49,6 +53,7 @@ public static class DiskHealth
         public long? PowerOnHours, ReadErr, WriteErr, ReadErrUncorrected, WriteErrUncorrected, StartStop;
         public double? WrittenGb, ReadGb;
         public string Letters = "";
+        public byte[]? SmartVendor, SmartThr;
     }
 
     public static List<DiskHealthCard> Read(IEnumerable<SensorRow>? sensors = null)
@@ -128,6 +133,26 @@ public static class DiskHealth
             }
         }
         catch { }
+
+        // 3b) Tabela de atributos S.M.A.R.T. (ATA/SATA) e os limites do fabricante; só leitura
+        try
+        {
+            var limits = new Dictionary<string, byte[]?>(StringComparer.OrdinalIgnoreCase);
+            using (var s = new ManagementObjectSearcher(@"root\wmi", "SELECT InstanceName, VendorSpecific FROM MSStorageDriver_FailurePredictThresholds"))
+                foreach (ManagementObject t in s.Get()) limits[t["InstanceName"]?.ToString() ?? ""] = Bytes(t["VendorSpecific"]);
+            using var s2 = new ManagementObjectSearcher(@"root\wmi", "SELECT InstanceName, VendorSpecific FROM MSStorageDriver_ATAPISmartData");
+            foreach (ManagementObject a in s2.Get())
+            {
+                string inst = a["InstanceName"]?.ToString() ?? "";
+                foreach (var r in raws.Values)
+                    if (r.Pnp.Length > 0 && inst.StartsWith(r.Pnp, StringComparison.OrdinalIgnoreCase))
+                    {
+                        r.SmartVendor = Bytes(a["VendorSpecific"]);
+                        r.SmartThr = limits.TryGetValue(inst, out var lim) ? lim : null;
+                    }
+            }
+        }
+        catch { /* disco sem S.M.A.R.T. ATA (NVMe, USB) ou sem permissão: segue sem a tabela */ }
 
         // 4) Letras das unidades de cada disco
         try { FillLetters(raws); } catch { }
@@ -214,7 +239,12 @@ public static class DiskHealth
         bool isUsb = r.Bus == "USB";
         var crit = new List<string>();
         var warn = new List<string>();
-        bool anyData = r.Health != 5 || r.PredictFail != null || r.Wear != null || r.Temp != null || r.PowerOnHours != null;
+        var attrs = SmartTable.Parse(r.SmartVendor, r.SmartThr);
+        bool anyData = r.Health != 5 || r.PredictFail != null || r.Wear != null || r.Temp != null || r.PowerOnHours != null || attrs.Count > 0;
+
+        var badAttr = attrs.FirstOrDefault(a => a.Status == SmartTable.Bad);
+        if (badAttr != null) crit.Add($"O atributo S.M.A.R.T. \"{badAttr.Name}\" passou do limite do fabricante.");
+        else if (attrs.Any(a => a.Status == SmartTable.Caution)) warn.Add("Há setores ou erros S.M.A.R.T. registrados: veja a tabela de atributos.");
 
         if (r.PredictFail == true) crit.Add("O próprio disco avisa (S.M.A.R.T.) que deve falhar em breve. Faça backup agora.");
         if (r.Health == 2) crit.Add("O Windows classifica o disco como NÃO saudável.");
@@ -271,8 +301,17 @@ public static class DiskHealth
             Verdict = isUsb && !anyData ? DiskVerdict.Unknown : v,
             Reasons = string.Join(" ", reasons),
             Metrics = metrics,
+            Attributes = attrs,
         };
     }
+
+    /// <summary>Bytes de uma propriedade do WMI (vetor de uint8), ou null se vier vazia.</summary>
+    private static byte[]? Bytes(object? v) => v switch
+    {
+        byte[] b => b,
+        Array arr => arr.Cast<object>().Select(x => Convert.ToByte(x)).ToArray(),
+        _ => null,
+    };
 
     private static string FmtSize(long b)
     {

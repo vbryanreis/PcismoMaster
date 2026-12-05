@@ -10,13 +10,15 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <AssemblyName>PcismoMaster</AssemblyName>
     <Product>PcismoMaster</Product>
-    <Version>0.22.1</Version>
+    <Version>0.28.0</Version>
     <!-- Sempre otimizado: o BENCH e os stress tests precisam do JIT otimizado também em Debug -->
     <Optimize>true</Optimize>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Fluidez: código já compilado no .exe publicado (sem engasgo do JIT ao abrir cada aba pela primeira vez) -->
     <PublishReadyToRun>true</PublishReadyToRun>
     <TieredPGO>true</TieredPGO>
+    <!-- Menos memória em uso normal: sem o GC concorrente (um thread extra e um heap maior para coletar em segundo plano). -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <!-- Deixa o .exe mais leve: comprime os assemblies dentro do single-file (nada é removido;
          tudo é descomprimido em memória ao abrir). Só vale no publish single-file (Release). -->
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
@@ -40,11 +42,8 @@
     <Resource Include="Assets\Fonts\Orbitron-Variable.ttf" />
   </ItemGroup>
 
-  <!-- Drivers seriais oficiais embutidos (MAKER): cada pasta Drivers\<chip> vira recurso e é extraída na hora de instalar.
-       Para incluir outro, basta criar a pasta com o .inf/.cat/.sys e ligá-la em MakerDrivers.Chips (Bundle). -->
   <ItemGroup>
     <EmbeddedResource Include="Modular\Lang.txt" LogicalName="Lang.txt" />
-    <EmbeddedResource Include="Drivers\**\*" Exclude="Drivers\*.md;Drivers\*.txt" LogicalName="Drivers/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- Catálogo de configurações do driver NVIDIA (nomes, grupos e valores) do nvidiaProfileInspector, licença MIT -->
   </ItemGroup>
 
@@ -56,6 +55,7 @@
   <ItemGroup>
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
     <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.2.8" />
+    <PackageReference Include="MonoTorrent" Version="3.0.2" />
     <PackageReference Include="System.Management" Version="10.0.2" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.2" />
     <PackageReference Include="Vortice.D3DCompiler" Version="3.8.3" />

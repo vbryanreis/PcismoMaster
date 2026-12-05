@@ -2,6 +2,51 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.28.0
+
+- **Grupo MAKER removido** (Portas COM e Drivers seriais, com a instalação da Arduino IDE e os drivers CH340, CP210x e FTDI embutidos). Não era usado pelos colaboradores e pesava no programa.
+- Com a pasta de drivers embutidos saiu do .exe, o programa fica mais leve. O código de USB que avisa quando um dispositivo é conectado ou removido continua.
+- O menu lateral ficou com MASTER, MANUTENÇÃO, TWEAKING, JOGOS, DESEMPENHO e FERRAMENTAS.
+- Documentação do projeto atualizada sem o MAKER.
+- **Menos memória**: com a janela minimizada por 10 s, o programa devolve a memória não usada ao Windows (no teste, o uso de trabalho caiu de cerca de 247 MB para 27 MB; ao restaurar, volta ao normal). O coletor de lixo passa a ser o síncrono, que usa menos memória em uso normal.
+
+## 0.27.0
+
+- **Tabela de atributos S.M.A.R.T. nos Discos**, no estilo do CrystalDiskInfo. Em cada disco SATA/ATA, uma seção expansível mostra ID, nome, valor atual, pior, limite do fabricante, valor bruto e estado (OK, Atenção ou Ruim).
+- Um atributo que passa do limite do fabricante deixa o disco como crítico; setores realocados, pendentes ou não corrigíveis deixam em atenção.
+- Só leitura: o programa não grava nada no disco. NVMe e USB não expõem essa tabela ao Windows, então ficam só com os dados da API de armazenamento, como antes.
+- Testes do leitor da tabela com dados sintéticos (ordem dos bytes, estados e limites).
+- Página Discos relê os discos sozinha a cada minuto enquanto estiver aberta.
+
+## 0.26.0
+
+- **Nova cara do tema atual** (o Legacy não muda):
+  - paleta grafite, mais clara e em camadas, parecida com painéis de ferramentas de design;
+  - cartões e botões com cantos arredondados (antes eram retos), e o item selecionado do menu em pílula;
+  - destaque azul nos botões principais e no item selecionado do menu;
+  - ícones do menu coloridos por grupo (MASTER verde, MANUTENÇÃO ciano, TWEAKING laranja, JOGOS roxo, DESEMPENHO amarelo, FERRAMENTAS azul, MAKER ciano-claro). O desenho continua o da fonte de ícones do Windows; o estilo de linha da referência fica para depois.
+  - grupo MASTER com ícones de linha desenhados (sistema, sensores, placa de vídeo, discos, energia e rede), no estilo da referência;
+  - tema Legacy fica com os ícones de antes.
+- Os cantos arredondados passam a valer no tema atual pelos tokens `R*` do Theme.xaml; o Legacy continua com os valores da 0.12.0.
+- Teste dos cantos ajustado: exige cantos arredondados nos dois temas, em vez de cantos zerados no atual.
+
+## 0.25.0
+
+- **Nova aba FERRAMENTAS · Torrent**, para baixar sem precisar de outro programa:
+  - adicionar por **link magnet** ou por **arquivo .torrent**;
+  - escolher a pasta de destino (fica em Downloads\Torrents por padrão), com validação: precisa ser um caminho completo, não a raiz do disco e não uma pasta do sistema;
+  - acompanhar progresso, velocidade de download e envio, e o estado de cada download, atualizado a cada 2 segundos;
+  - **pausar**, **retomar** e **remover da lista** (os arquivos já baixados ficam na pasta).
+  - O motor usa a biblioteca **MonoTorrent** (licença MIT). O código do qBittorrent não foi usado, porque ele é GPL.
+  - Ao fechar o programa, os downloads são parados e o motor de torrent é encerrado.
+- **Trilha no topo**: a barra de título mostra onde você está, como `TWEAKING › Privacidade`, com o grupo em roxo e a página em destaque.
+- **Busca de funções na barra de cima**, disponível em qualquer tela: digite e veja as páginas que batem; Enter abre a primeira, Esc limpa. Usa o mesmo catálogo da busca do Início (nome, descrição e palavras-chave) e respeita o modo Simples/Avançado.
+- **Dica ao passar o mouse** em cada item do menu, com o que a página faz (a mesma descrição do catálogo).
+- **Menu mais curto**: só o grupo da página aberta fica expandido; os outros recolhem sozinhos.
+- **Cabeçalho da página** com o nome da função em destaque e o que ela faz. Passa a aparecer também no modo Avançado; quem escondeu pode trazer de volta pelo Início.
+- **Início com os grupos** (MASTER, MANUTENÇÃO, TWEAKING, JOGOS, DESEMPENHO, FERRAMENTAS, MAKER), cada bloco abre a primeira página do grupo.
+- Testes novos: validação de link magnet, pasta de destino e formatação de velocidade e progresso.
+
 ## 0.22.1
 
 - O overlay ignora eventos de teste do DirectX e conta uma única cadeia de apresentação por jogo para evitar FPS duplicado.

@@ -587,13 +587,13 @@ Test("Friendly UI: home tasks and search lead to real pages, and simple mode hid
     Assert(PageCatalog.Search("overclock", false).Count == 0 && PageCatalog.Search("overclock", true).First().Nav == "NavOc");
     Assert(PageCatalog.Search("  ", true).Count == 0 && PageCatalog.Search("driver", false).First().Nav == "NavDriver");
 });
-Test("Legacy theme: every corner token used in the XAML exists in both themes (0 in the current one, rounded in Legacy)", () => {
+Test("Legacy theme: every corner token used in the XAML exists in both themes (rounded in both, Legacy keeps its 0.12.0 values)", () => {
     string Repo(string f) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", f));
     var key = new System.Text.RegularExpressions.Regex("<CornerRadius x:Key=\"(R[0-9_]+)\">([^<]+)</CornerRadius>");
     var cur = key.Matches(Repo("Theme.xaml")).ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value.Trim());
     var old = key.Matches(Repo("ThemeLegacy.xaml")).ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value.Trim());
     Assert(cur.Count > 0 && cur.Keys.OrderBy(k => k).SequenceEqual(old.Keys.OrderBy(k => k)));
-    Assert(cur.Values.All(v => v == "0") && old.All(kv => kv.Value != "0" && kv.Key == "R" + kv.Value.Replace(",", "_")));
+    Assert(cur.Values.All(v => v != "0") && old.All(kv => kv.Value != "0" && kv.Key == "R" + kv.Value.Replace(",", "_")));
     foreach (var f in new[] { "MainWindow.xaml", "ToastWindow.xaml" })
         foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(Repo(f), @"DynamicResource (R[0-9_]+)\}"))
             Assert(cur.ContainsKey(m.Groups[1].Value));
@@ -708,6 +708,60 @@ Test("Language: translations file is well formed, keeps CAPS and translates each
     Assert(ResetExplode.Modular.Loc.T("TWEAKING · Geral", "en") == "TWEAKING · General");
     Assert(ResetExplode.Modular.Loc.T("texto que não existe", "en") == "texto que não existe");
     Assert(ResetExplode.Modular.Loc.T("Pesquisar", "pt") == "Pesquisar");
+});
+Test("Torrent: only well-formed magnet links with a btih hash are accepted", () => {
+    Assert(TorrentCore.IsMagnet("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"));
+    Assert(TorrentCore.IsMagnet("magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ234567&dn=teste&tr=udp://x:1"));
+    Assert(!TorrentCore.IsMagnet("http://exemplo.com/arquivo.torrent"));
+    Assert(!TorrentCore.IsMagnet("magnet:?xt=urn:btih:curto"));
+    Assert(!TorrentCore.IsMagnet("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567 e lixo"));
+    Assert(!TorrentCore.IsMagnet(null));
+});
+Test("Torrent: save folder must be a full path, not a drive root, and not a system folder", () => {
+    Assert(TorrentCore.ValidateSavePath(@"D:\Downloads\Torrents") == null);
+    Assert(TorrentCore.ValidateSavePath(@"  D:\Jogos\Torrents  ") == null);
+    Assert(TorrentCore.ValidateSavePath("") != null);
+    Assert(TorrentCore.ValidateSavePath(null) != null);
+    Assert(TorrentCore.ValidateSavePath(@"relativo\pasta") != null);
+    Assert(TorrentCore.ValidateSavePath(@"D:\") != null);
+    Assert(TorrentCore.ValidateSavePath(@"D:") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\Windows") != null);
+    Assert(TorrentCore.ValidateSavePath(@"c:\windows\temp") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\Program Files\App") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\ProgramData") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\Users\Pedro\Downloads") == null);
+});
+Test("Torrent: speed and progress are readable and clamped", () => {
+    Assert(TorrentCore.FormatRate(512 * 1024).EndsWith("KB/s"));
+    Assert(TorrentCore.FormatRate(1572864).EndsWith("MB/s"));
+    Assert(TorrentCore.FormatRate(-5).StartsWith("0"));
+    Assert(TorrentCore.FormatProgress(0.452).StartsWith("45"));
+    Assert(TorrentCore.FormatProgress(2.0).StartsWith("100"));
+    Assert(TorrentCore.FormatProgress(double.NaN).StartsWith("0"));
+});
+Test("SMART: the ATA attribute table is parsed, raw values are little-endian and status follows the thresholds", () => {
+    static byte[] Table(params (int id, int cur, int worst, long raw)[] e)
+    {
+        var b = new byte[2 + 30 * 12];
+        b[0] = 0x10;
+        for (int i = 0; i < e.Length; i++)
+        {
+            int o = 2 + i * 12;
+            b[o] = (byte)e[i].id; b[o + 3] = (byte)e[i].cur; b[o + 4] = (byte)e[i].worst;
+            for (int k = 0; k < 6; k++) b[o + 5 + k] = (byte)(e[i].raw >> (8 * k));
+        }
+        return b;
+    }
+    var temp = ResetExplode.Modular.SmartTable.Parse(Table((194, 100, 90, 42)), null);
+    Assert(temp.Count == 1 && temp[0].Raw == 42 && temp[0].Status == ResetExplode.Modular.SmartTable.Ok && temp[0].Name == "Temperatura");
+    Assert(ResetExplode.Modular.SmartTable.Parse(Table((241, 100, 100, 0x010203)), null)[0].Raw == 0x010203);
+    Assert(ResetExplode.Modular.SmartTable.Parse(Table((5, 100, 100, 8)), null)[0].Status == ResetExplode.Modular.SmartTable.Caution);
+    var thr = new byte[2 + 30 * 12];
+    thr[0] = 0x10; thr[2] = 9; thr[3] = 10; // limite 10 para o atributo 9 (horas ligado)
+    var bad = ResetExplode.Modular.SmartTable.Parse(Table((9, 5, 100, 1000)), thr)[0];
+    Assert(bad.Status == ResetExplode.Modular.SmartTable.Bad && bad.Threshold == 10);
+    Assert(ResetExplode.Modular.SmartTable.Parse(null, null).Count == 0);
+    Assert(ResetExplode.Modular.SmartTable.Parse(Table(), null).Count == 0); // entradas com ID 0 são vazias
 });
 Console.WriteLine($"{passed} tests passed. No production tweaks applied.");
 Directory.Delete(temp, true);

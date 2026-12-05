@@ -58,7 +58,6 @@ PcismoMaster-pm/
 ├── *.cs (raiz)              Lógica sem UI: hardware, benches, drivers, jogos, desinstalação
 ├── Modular/                 Núcleo testável: OptCatalog/OptEngine, ModuleEngine, Bloatware, Cleanup, Loc, Friendly, OcModel…
 ├── Theme.xaml / ThemeLegacy.xaml   Estilos atual e Legacy (0.12.0)
-├── Drivers/                 Drivers seriais embutidos (MAKER)
 ├── Native/                  iCUESDK (opcional, fora do git)
 ├── tests/                   Runner próprio (ModuleTests.csproj compila arquivos do app por link)
 ├── docs/                    Projeto, planejamento, colaboração, este mapa
@@ -133,7 +132,7 @@ PcismoMaster-pm/
 | `MemoryBench.cs`, `DiskBench.cs`, `DiskHealth.cs` | RAM, disco, SMART |
 | `BottleneckAnalyzer.cs` | Classifica gargalo (VRAM → térmico → GPU → CPU → RAM) |
 | `ReportBuilder.cs`, `SystemInfoCollector.cs`, `NetworkTest.cs` | Relatório, info do sistema, teste de rede |
-| `BoardSupport.cs`, `MakerDrivers.cs`, `LightBackends.cs`, `CorsairSdk*.cs` | Placa-mãe, drivers seriais, RGB (Corsair/OpenRGB/Razer) |
+| `BoardSupport.cs`, `LightBackends.cs`, `CorsairSdk*.cs` | Placa-mãe, drivers seriais, RGB (Corsair/OpenRGB/Razer) |
 
 ### Jogos
 | Arquivo | Papel |
