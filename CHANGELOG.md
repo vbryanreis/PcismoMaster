@@ -11,6 +11,7 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
   - **pausar**, **retomar** e **remover da lista** (os arquivos já baixados ficam na pasta).
 - O motor usa a biblioteca **MonoTorrent** (licença MIT). O código do qBittorrent não foi usado, porque ele é GPL.
 - Testes novos da validação de link magnet, da pasta de destino e da formatação de velocidade e progresso.
+- Ao fechar o programa, os downloads são parados e o motor de torrent é encerrado.
 
 ## 0.22.1
 

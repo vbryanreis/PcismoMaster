@@ -158,6 +158,9 @@ public partial class MainWindow : Window
             ShutdownInteg();
             _launchCts?.Cancel();
             _monitor.Dispose();
+            // Para os downloads e grava o estado sem travar a janela (o fechamento não espera o motor).
+            _torrentTimer?.Stop();
+            if (_torrent != null) { _ = _torrent.DisposeAsync().AsTask(); _torrent = null; }
         };
     }
 
