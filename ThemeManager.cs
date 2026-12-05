@@ -15,9 +15,9 @@ public static class ThemeManager
     {
         // Paleta neutra (preto/grafite no escuro, papel/grafite no claro). O destaque é monocromático: branco no escuro, preto no claro.
         ("Bg", "#2B2D33", "#ECEEF2"),
-        ("Panel", "#24262C", "#E2E5EA"),
-        ("Card", "#33363E", "#FFFFFF"),
-        ("Hover", "#3E424B", "#DCE0E7"),
+        ("Panel", "#22242A", "#E2E5EA"),
+        ("Card", "#3A3D45", "#FFFFFF"),
+        ("Hover", "#464A54", "#DCE0E7"),
         ("Line", "#42464F", "#CDD2DA"),
         ("LineStrong", "#5A5F6A", "#A8AFBB"),
         ("Fg", "#F1F2F4", "#1B1D22"),
@@ -28,8 +28,8 @@ public static class ThemeManager
         ("ThumbHover", "#4A4A52", "#A6A6A0"),
         ("ThumbDrag", "#7A7A84", "#7A7A80"),
         ("Accent", "#7C9CFF", "#2F5BE0"),
-        ("AccentGradient", "#6D5DFC", "#5A4BE0"),
-        ("AccentGradientV", "#6D5DFC", "#5A4BE0"),
+        ("AccentGradient", "#2F9AE0", "#1F7FC4"),
+        ("AccentGradientV", "#2F9AE0", "#1F7FC4"),
         ("OnAccent", "#FFFFFF", "#FFFFFF"),
         ("TagBlue", "#7C9CFF", "#2F5BE0"),
         ("TagAmber", "#E8B44A", "#A86F00"),

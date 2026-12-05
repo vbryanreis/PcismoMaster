@@ -6,9 +6,9 @@
          Estilo de "suíte técnica": cantos retos, rótulos em mono e CAIXA ALTA, grade de cartões com bordas de 1 px.
          (ThemeManager troca estes pincéis no modo claro; os valores aqui são os do modo escuro) -->
     <SolidColorBrush x:Key="Bg" Color="#2B2D33"/>
-    <SolidColorBrush x:Key="Panel" Color="#24262C"/>
-    <SolidColorBrush x:Key="Card" Color="#33363E"/>
-    <SolidColorBrush x:Key="Hover" Color="#3E424B"/>
+    <SolidColorBrush x:Key="Panel" Color="#22242A"/>
+    <SolidColorBrush x:Key="Card" Color="#3A3D45"/>
+    <SolidColorBrush x:Key="Hover" Color="#464A54"/>
     <SolidColorBrush x:Key="Line" Color="#42464F"/>
     <SolidColorBrush x:Key="LineStrong" Color="#5A5F6A"/>
     <SolidColorBrush x:Key="Fg" Color="#F1F2F4"/>
@@ -20,8 +20,8 @@
     <SolidColorBrush x:Key="ThumbDrag" Color="#7A7F8A"/>
 
     <!-- Destaque sólido (os nomes "Gradient" ficaram por compatibilidade): botão principal, chip marcado, interruptor ligado -->
-    <SolidColorBrush x:Key="AccentGradient" Color="#6D5DFC"/>
-    <SolidColorBrush x:Key="AccentGradientV" Color="#6D5DFC"/>
+    <SolidColorBrush x:Key="AccentGradient" Color="#2F9AE0"/>
+    <SolidColorBrush x:Key="AccentGradientV" Color="#2F9AE0"/>
     <SolidColorBrush x:Key="AccentCyan" Color="#5FB3D9"/>
     <SolidColorBrush x:Key="AccentSoft" Color="#1A7C9CFF"/>
     <!-- Etiquetas de status (contorno + texto): azul = disponível/informação, âmbar = atenção/atualização, verde = aplicado -->
