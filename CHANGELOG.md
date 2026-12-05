@@ -2,6 +2,15 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.29.0
+
+- **Torrent com cara de cliente de verdade**: a lista virou uma tabela, no estilo do qBittorrent e do µTorrent, com nome, tamanho, progresso (barra e %), estado, velocidade de download e de upload, **tempo restante**, razão de compartilhamento, **seeds**, **peers** e **peers conhecidos**.
+- O tempo restante aparece como "45 s", "3 min 10 s", "2 h 05 min" ou "1 d 4 h", e mostra "∞" quando não há velocidade.
+- A linha de status mostra os totais: downloads, velocidade somada e quantos seeds e peers estão conectados.
+- Testes do tempo restante, do tamanho e da razão.
+- **Download mais rápido**: porta de escuta fixa (padrão 6881, configurável na aba Torrent), para os peers conseguirem conectar em você; 50 tentativas de conexão ao mesmo tempo (antes 8); até 300 conexões no total e 120 por torrent; cache de disco de 96 MB.
+- Sem limite de velocidade. A velocidade final ainda depende do enxame e da sua internet.
+
 ## 0.28.0
 
 - **Grupo MAKER removido** (Portas COM e Drivers seriais, com a instalação da Arduino IDE e os drivers CH340, CP210x e FTDI embutidos). Não era usado pelos colaboradores e pesava no programa.

@@ -3398,12 +3398,50 @@
                                     <TextBox x:Name="TorrentFolder" Padding="8,6" VerticalContentAlignment="Center"/>
                                     <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="Escolher pasta" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentBrowse_Click"/>
                                 </Grid>
+                                <TextBlock Text="Porta de escuta (para peers conectarem em você)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBox x:Name="TorrentPortBox" Width="110" Padding="8,6" HorizontalAlignment="Left" Margin="0,0,0,6"
+                                         ToolTip="Libere esta porta TCP no roteador (ou deixe o UPnP ligado). Vale ao reabrir o programa."
+                                         LostFocus="TorrentPortBox_LostFocus"/>
+                                <TextBlock Text="Padrão 6881. Porta liberada = mais peers conectam, e a velocidade sobe." Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,0,12" TextWrapping="Wrap"/>
                                 <Button Style="{StaticResource OutlineButton}" Content="Adicionar arquivo .torrent" Padding="16,8" HorizontalAlignment="Left" Click="BtnTorrentAddFile_Click"/>
                             </StackPanel>
                         </Border>
 
                         <TextBlock x:Name="TorrentStatus" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                        <ListBox x:Name="TorrentList" Height="300" FontFamily="{StaticResource Mono}" FontSize="12" Margin="0,0,0,12"/>
+                        <DataGrid x:Name="TorrentList" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                                  CanUserSortColumns="False" CanUserResizeRows="False" MinRowHeight="26" FontSize="12"
+                                  GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                                  Background="{DynamicResource Panel}" Foreground="{DynamicResource Fg}"
+                                  BorderBrush="{DynamicResource Line}" BorderThickness="1" RowBackground="{DynamicResource Card}"
+                                  Height="340" Margin="0,0,0,12">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="*" MinWidth="200"/>
+                                <DataGridTextColumn Header="Tamanho" Binding="{Binding Size}" Width="90"/>
+                                <DataGridTemplateColumn Header="Progresso" Width="170">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="4,3">
+                                                <ProgressBar Value="{Binding Fraction, Mode=OneWay}" Maximum="1" Height="18" BorderThickness="0"
+                                                             Background="{DynamicResource Card}" Foreground="{DynamicResource Accent}"/>
+                                                <TextBlock Text="{Binding Progress}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11"
+                                                           Foreground="{DynamicResource Fg}" IsHitTestVisible="False"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding Status}" Width="110"/>
+                                <DataGridTextColumn Header="↓ Velocidade" Binding="{Binding Down}" Width="100"/>
+                                <DataGridTextColumn Header="↑ Velocidade" Binding="{Binding Up}" Width="100"/>
+                                <DataGridTextColumn Header="Tempo restante" Binding="{Binding Eta}" Width="120"/>
+                                <DataGridTextColumn Header="Razão" Binding="{Binding Ratio}" Width="60"/>
+                                <DataGridTextColumn Header="Seeds" Binding="{Binding Seeds}" Width="60"
+                                                    ToolTipService.ToolTip="Seeds conectados agora (têm o arquivo completo)."/>
+                                <DataGridTextColumn Header="Peers" Binding="{Binding Peers}" Width="60"
+                                                    ToolTipService.ToolTip="Peers conectados agora (também estão baixando)."/>
+                                <DataGridTextColumn Header="Conhecidos" Binding="{Binding Known}" Width="90"
+                                                    ToolTipService.ToolTip="Quantos peers o programa conhece, conectados ou não."/>
+                            </DataGrid.Columns>
+                        </DataGrid>
                         <WrapPanel>
                             <Button Style="{StaticResource OutlineButton}" Content="Pausar" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentPause_Click"/>
                             <Button Style="{StaticResource OutlineButton}" Content="Retomar" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentResume_Click"/>

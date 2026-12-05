@@ -739,6 +739,33 @@ Test("Torrent: speed and progress are readable and clamped", () => {
     Assert(TorrentCore.FormatProgress(2.0).StartsWith("100"));
     Assert(TorrentCore.FormatProgress(double.NaN).StartsWith("0"));
 });
+
+Test("Torrent: ETA reads like qBittorrent (seconds, minutes, hours, days, infinity)", () => {
+    Assert(TorrentCore.FormatEta(1000, 0) == "∞");
+    Assert(TorrentCore.FormatEta(0, 1000) == "—");
+    Assert(TorrentCore.FormatEta(45 * 1000L, 1000) == "45 s");
+    Assert(TorrentCore.FormatEta(190 * 1000L, 1000) == "3 min 10 s");
+    Assert(TorrentCore.FormatEta(7500 * 1000L, 1000) == "2 h 05 min");
+    Assert(TorrentCore.FormatEta(100000 * 1000L, 1000) == "1 d 3 h");
+});
+
+Test("Torrent: listen port must be a non-system port", () => {
+    Assert(TorrentCore.IsValidPort(6881));
+    Assert(TorrentCore.IsValidPort(1024));
+    Assert(TorrentCore.IsValidPort(65535));
+    Assert(!TorrentCore.IsValidPort(80));
+    Assert(!TorrentCore.IsValidPort(0));
+    Assert(!TorrentCore.IsValidPort(70000));
+});
+
+Test("Torrent: size and ratio are readable", () => {
+    Assert(TorrentCore.FormatSize(0) == "—");
+    Assert(TorrentCore.FormatSize(1024).EndsWith("KB"));
+    Assert(TorrentCore.FormatSize(845L * 1024 * 1024).EndsWith("MB"));
+    Assert(TorrentCore.FormatSize(3L * 1024 * 1024 * 1024).EndsWith("GB"));
+    Assert(TorrentCore.FormatRatio(0, 100) == "0,00" || TorrentCore.FormatRatio(0, 100) == "0.00");
+    Assert(TorrentCore.FormatRatio(125, 100).StartsWith("1"));
+});
 Test("SMART: the ATA attribute table is parsed, raw values are little-endian and status follows the thresholds", () => {
     static byte[] Table(params (int id, int cur, int worst, long raw)[] e)
     {
