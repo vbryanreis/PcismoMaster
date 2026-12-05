@@ -474,6 +474,12 @@
                                     <TextBlock Text="Utilidades" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
+                            <RadioButton x:Name="NavDefender" Style="{StaticResource NavItem}" Tag="PageDefender" Checked="Nav_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE83D;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Antivírus (Defender)" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </RadioButton>
                             </StackPanel>
                             <ToggleButton x:Name="GrpMaker" Style="{StaticResource NavGroup}" Content="MAKER"/>
                             <StackPanel x:Name="GrpMakerItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpMaker, Converter={StaticResource BoolVis}}">
@@ -3326,6 +3332,35 @@
                 </ScrollViewer>
 
                 <!-- ===== FERRAMENTAS · Utilidades (baixar vídeos + Finder) ===== -->
+                <ScrollViewer x:Name="PageDefender" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="36,30,36,30">
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Antivírus (Defender)" Style="{StaticResource H1}"/>
+                            <TextBlock Text="Veja a proteção do Windows e faça verificações sem sair do PcismoMaster" Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,22">
+                            <StackPanel>
+                                <TextBlock x:Name="DefStatusText" Text="Lendo o status…" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="DefSigText" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="DefScanText" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <WrapPanel Margin="0,0,0,12">
+                            <Button x:Name="BtnDefQuick" Style="{StaticResource PrimaryButton}" Content="Verificação rápida" Padding="16,8" Margin="0,0,10,10" Click="BtnDefQuick_Click"/>
+                            <Button x:Name="BtnDefFull" Style="{StaticResource OutlineButton}" Content="Verificação completa" Padding="16,8" Margin="0,0,10,10" Click="BtnDefFull_Click"/>
+                            <Button x:Name="BtnDefUpdate" Style="{StaticResource OutlineButton}" Content="Atualizar assinaturas" Padding="16,8" Margin="0,0,10,10" Click="BtnDefUpdate_Click"/>
+                            <Button x:Name="BtnDefThreats" Style="{StaticResource OutlineButton}" Content="Ver detecções recentes" Padding="16,8" Margin="0,0,10,10" Click="BtnDefThreats_Click"/>
+                            <Button x:Name="BtnDefCancel" Style="{StaticResource OutlineButton}" Content="Cancelar" Padding="16,8" Margin="0,0,10,10" IsEnabled="False" Click="BtnDefCancel_Click"/>
+                        </WrapPanel>
+
+                        <TextBlock x:Name="DefRunStatus" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <TextBox x:Name="DefLog" IsReadOnly="True" Height="320" FontFamily="{StaticResource Mono}" FontSize="11.5"
+                                 TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" Padding="10"/>
+                    </StackPanel>
+                </ScrollViewer>
                 <ScrollViewer x:Name="PageUtil" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="36,30,36,30">
                         <StackPanel Margin="0,0,0,14">

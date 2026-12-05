@@ -709,6 +709,42 @@ Test("Language: translations file is well formed, keeps CAPS and translates each
     Assert(ResetExplode.Modular.Loc.T("texto que não existe", "en") == "texto que não existe");
     Assert(ResetExplode.Modular.Loc.T("Pesquisar", "pt") == "Pesquisar");
 });
+Test("Defender: status is read from the JSON line and ignores log noise", () => {
+    var output = "Iniciando...\n@@JSON {\"AntivirusEnabled\":true,\"RealTimeEnabled\":false,\"SignatureVersion\":\"1.463.1\",\"SignatureUpdated\":\"2026-12-04T15:32:36.0000000-03:00\",\"LastQuickScan\":null,\"LastFullScan\":\"2026-11-30T10:00:00.0000000-03:00\"}\n";
+    var s = DefenderCore.ParseStatus(output);
+    Assert(s != null && s.AntivirusEnabled && !s.RealTimeEnabled && s.SignatureVersion == "1.463.1");
+    Assert(s!.SignatureUpdated != null && s.LastQuickScan == null && s.LastFullScan != null);
+});
+Test("Defender: missing or broken status returns null instead of guessing", () => {
+    Assert(DefenderCore.ParseStatus("") == null);
+    Assert(DefenderCore.ParseStatus("erro qualquer") == null);
+    Assert(DefenderCore.ParseStatus("@@JSON {quebrado") == null);
+});
+Test("Defender: threats list parses and empty output is an empty list", () => {
+    var list = DefenderCore.ParseThreats("@@JSON [{\"ThreatId\":\"2147519003\",\"Detected\":\"2026-12-04T02:10:53.0000000-03:00\",\"Process\":\"brave.exe\",\"ActionSucceeded\":true}]");
+    Assert(list.Count == 1 && list[0].ThreatId == "2147519003" && list[0].Process == "brave.exe" && list[0].ActionSucceeded);
+    Assert(DefenderCore.ParseThreats("@@JSON []").Count == 0);
+    Assert(DefenderCore.ParseThreats("sem json").Count == 0);
+});
+Test("Defender: only the two allowed scan types build a script", () => {
+    Assert(DefenderCore.ScanScript("QuickScan").Contains("Start-MpScan -ScanType QuickScan"));
+    Assert(DefenderCore.ScanScript("FullScan").Contains("Start-MpScan -ScanType FullScan"));
+    Throws(() => DefenderCore.ScanScript("QuickScan; Remove-Item C:\\"));
+    Throws(() => DefenderCore.ScanScript("CustomScan"));
+    Throws(() => DefenderCore.ScanScript(""));
+});
+Test("Defender: scripts never disable protection or touch exclusions", () => {
+    var all = new[] { DefenderCore.StatusScript(), DefenderCore.UpdateSignaturesScript(), DefenderCore.ThreatsScript(),
+        DefenderCore.StopScanScript(), DefenderCore.ScanScript("QuickScan"), DefenderCore.ScanScript("FullScan") };
+    foreach (var s in all)
+    {
+        Assert(!s.Contains("DisableRealtimeMonitoring", StringComparison.OrdinalIgnoreCase));
+        Assert(!s.Contains("Set-MpPreference", StringComparison.OrdinalIgnoreCase));
+        Assert(!s.Contains("Add-MpPreference", StringComparison.OrdinalIgnoreCase));
+        Assert(!s.Contains("Remove-MpThreat", StringComparison.OrdinalIgnoreCase));
+    }
+});
+
 Console.WriteLine($"{passed} tests passed. No production tweaks applied.");
 Directory.Delete(temp, true);
 
