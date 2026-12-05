@@ -144,6 +144,8 @@ public partial class MainWindow : Window
             // Sem borda nativa, a janela maximizada vaza ~7 px para fora da tela.
             bool max = WindowState == WindowState.Maximized;
             Root.Margin = max ? new Thickness(7) : new Thickness(0);
+            // Minimizado por um tempo, devolve a memória não usada ao sistema (ver MainWindow.MemoryTrim.cs).
+            MemoryWindowStateChanged(WindowState == WindowState.Minimized);
             // Minimizado, os sensores são lidos a cada 3 s em vez de 1 s (menos CPU enquanto se joga).
             _timer.Interval = TimeSpan.FromSeconds(WindowState == WindowState.Minimized ? 3 : 1);
             BtnMax.Content = max ? "" : "";

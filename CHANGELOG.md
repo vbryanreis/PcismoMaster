@@ -8,6 +8,7 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
 - Com a pasta de drivers embutidos saiu do .exe, o programa fica mais leve. O código de USB que avisa quando um dispositivo é conectado ou removido continua.
 - O menu lateral ficou com MASTER, MANUTENÇÃO, TWEAKING, JOGOS, DESEMPENHO e FERRAMENTAS.
 - Documentação do projeto atualizada sem o MAKER.
+- **Menos memória**: com a janela minimizada por 10 s, o programa devolve a memória não usada ao Windows (no teste, o uso de trabalho caiu de cerca de 247 MB para 27 MB; ao restaurar, volta ao normal). O coletor de lixo passa a ser o síncrono, que usa menos memória em uso normal.
 
 ## 0.27.0
 

@@ -17,6 +17,8 @@
     <!-- Fluidez: código já compilado no .exe publicado (sem engasgo do JIT ao abrir cada aba pela primeira vez) -->
     <PublishReadyToRun>true</PublishReadyToRun>
     <TieredPGO>true</TieredPGO>
+    <!-- Menos memória em uso normal: sem o GC concorrente (um thread extra e um heap maior para coletar em segundo plano). -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <!-- Deixa o .exe mais leve: comprime os assemblies dentro do single-file (nada é removido;
          tudo é descomprimido em memória ao abrir). Só vale no publish single-file (Release). -->
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
