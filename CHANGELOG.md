@@ -2,6 +2,16 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.23.0
+
+- **Nova aba FERRAMENTAS · Antivírus (Defender)**, com a proteção do Windows no próprio programa:
+  - mostra se o antivírus e a proteção em tempo real estão ligados, a versão das assinaturas e a data das últimas verificações;
+  - **Atualizar assinaturas** e **Verificação rápida** ou **completa**, sempre com confirmação antes;
+  - **Cancelar** interrompe a varredura no próprio Defender;
+  - **Ver detecções recentes** lista as últimas 20 ameaças registradas.
+  - A aba não desliga a proteção e não altera exclusões.
+- Testes novos do módulo Defender (leitura de status e detecções, tipos de varredura permitidos e garantia de que os scripts não mexem na proteção).
+
 ## 0.22.1
 
 - O overlay ignora eventos de teste do DirectX e conta uma única cadeia de apresentação por jogo para evitar FPS duplicado.

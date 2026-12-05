@@ -25,7 +25,7 @@ Princípios inegociáveis:
 
 <!-- Formato: - [responsável] descrição — branch -->
 
-_(nada registrado no momento — adicione aqui ao pegar uma tarefa)_
+- [Pedro] Antivírus (Defender) na aba FERRAMENTAS — branch `feat/defender-modulo` (0.23.0, em revisão)
 
 ## Backlog / ideias
 
