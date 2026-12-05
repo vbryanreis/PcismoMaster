@@ -3398,6 +3398,11 @@
                                     <TextBox x:Name="TorrentFolder" Padding="8,6" VerticalContentAlignment="Center"/>
                                     <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="Escolher pasta" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentBrowse_Click"/>
                                 </Grid>
+                                <TextBlock Text="Porta de escuta (para peers conectarem em você)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBox x:Name="TorrentPortBox" Width="110" Padding="8,6" HorizontalAlignment="Left" Margin="0,0,0,6"
+                                         ToolTip="Libere esta porta TCP no roteador (ou deixe o UPnP ligado). Vale ao reabrir o programa."
+                                         LostFocus="TorrentPortBox_LostFocus"/>
+                                <TextBlock Text="Padrão 6881. Porta liberada = mais peers conectam, e a velocidade sobe." Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,0,12" TextWrapping="Wrap"/>
                                 <Button Style="{StaticResource OutlineButton}" Content="Adicionar arquivo .torrent" Padding="16,8" HorizontalAlignment="Left" Click="BtnTorrentAddFile_Click"/>
                             </StackPanel>
                         </Border>

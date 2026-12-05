@@ -749,6 +749,15 @@ Test("Torrent: ETA reads like qBittorrent (seconds, minutes, hours, days, infini
     Assert(TorrentCore.FormatEta(100000 * 1000L, 1000) == "1 d 3 h");
 });
 
+Test("Torrent: listen port must be a non-system port", () => {
+    Assert(TorrentCore.IsValidPort(6881));
+    Assert(TorrentCore.IsValidPort(1024));
+    Assert(TorrentCore.IsValidPort(65535));
+    Assert(!TorrentCore.IsValidPort(80));
+    Assert(!TorrentCore.IsValidPort(0));
+    Assert(!TorrentCore.IsValidPort(70000));
+});
+
 Test("Torrent: size and ratio are readable", () => {
     Assert(TorrentCore.FormatSize(0) == "—");
     Assert(TorrentCore.FormatSize(1024).EndsWith("KB"));

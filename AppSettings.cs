@@ -98,6 +98,9 @@ public sealed class AppSettings
     /// <summary>JOGOS · Promoções: DRMs marcados no filtro "Onde o jogo roda" (vazio = qualquer).</summary>
     public List<int> DealsDrm { get; set; } = new();
 
+    // TORRENT: porta de escuta fixa (liberada no roteador ou por UPnP) para receber conexões de peers
+    public int TorrentPort { get; set; } = 6881;
+
     // Aparência
     public bool LightTheme { get; set; }
     /// <summary>Tema Legacy: o visual da 0.12.0 (roxo → azul, hover azul, cantos arredondados, ícones antigos). Vale ao abrir o app.</summary>

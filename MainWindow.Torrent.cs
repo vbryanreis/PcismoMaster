@@ -15,6 +15,7 @@ public partial class MainWindow
 
     private void InitTorrent()
     {
+        if (TorrentPortBox.Text.Length == 0) TorrentPortBox.Text = _settings.TorrentPort.ToString();
         if (TorrentFolder.Text.Length == 0)
             TorrentFolder.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "Torrents");
         if (_torrentTimer == null)
@@ -26,7 +27,22 @@ public partial class MainWindow
         RefreshTorrents();
     }
 
-    private TorrentEngine Engine() => _torrent ??= new TorrentEngine();
+    private TorrentEngine Engine() => _torrent ??= new TorrentEngine(TorrentCore.IsValidPort(_settings.TorrentPort) ? _settings.TorrentPort : 6881);
+
+    /// <summary>Porta de escuta: vale a partir do próximo início do programa (o motor sobe uma vez).</summary>
+    private void TorrentPortBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (!int.TryParse(TorrentPortBox.Text.Trim(), out int port) || !TorrentCore.IsValidPort(port))
+        {
+            TorrentPortBox.Text = _settings.TorrentPort.ToString();
+            MessageBox.Show(this, "Use uma porta entre 1024 e 65535. Mantive a anterior.", "Torrent", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        if (port == _settings.TorrentPort) return;
+        _settings.TorrentPort = port;
+        try { _settings.Save(); } catch { }
+        TorrentStatus.Text = $"Porta {port} salva. Feche e abra o programa para ela valer e libere-a no roteador.";
+    }
 
     private void BtnTorrentBrowse_Click(object sender, RoutedEventArgs e)
     {

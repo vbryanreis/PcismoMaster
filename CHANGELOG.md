@@ -8,6 +8,8 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
 - O tempo restante aparece como "45 s", "3 min 10 s", "2 h 05 min" ou "1 d 4 h", e mostra "∞" quando não há velocidade.
 - A linha de status mostra os totais: downloads, velocidade somada e quantos seeds e peers estão conectados.
 - Testes do tempo restante, do tamanho e da razão.
+- **Download mais rápido**: porta de escuta fixa (padrão 6881, configurável na aba Torrent), para os peers conseguirem conectar em você; 50 tentativas de conexão ao mesmo tempo (antes 8); até 300 conexões no total e 120 por torrent; cache de disco de 96 MB.
+- Sem limite de velocidade. A velocidade final ainda depende do enxame e da sua internet.
 
 ## 0.28.0
 

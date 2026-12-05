@@ -1,4 +1,5 @@
 using System.IO;
+using System.Net;
 using MonoTorrent;
 using MonoTorrent.Client;
 using ResetExplode.Modular;
@@ -13,20 +14,36 @@ public sealed class TorrentEngine : IAsyncDisposable
 {
     private readonly ClientEngine _engine;
 
-    public TorrentEngine()
+    /// <summary>
+    /// Ajustes de velocidade: porta de escuta fixa (para peers conseguirem conectar em você), mais tentativas de
+    /// conexão ao mesmo tempo (o padrão, 8, deixa o início lento com dezenas de peers), cache de disco maior e
+    /// mais arquivos abertos. Sem limite de velocidade: quem limita é o enxame e a sua internet.
+    /// </summary>
+    public TorrentEngine(int port)
     {
-        var settings = new EngineSettingsBuilder().ToSettings();
+        var settings = new EngineSettingsBuilder
+        {
+            ListenEndPoints = new Dictionary<string, IPEndPoint> { ["ipv4"] = new IPEndPoint(IPAddress.Any, port) },
+            AllowPortForwarding = true,
+            MaximumConnections = 300,
+            MaximumHalfOpenConnections = 50,
+            DiskCacheBytes = 96 * 1024 * 1024,
+            MaximumOpenFiles = 200,
+        }.ToSettings();
         _engine = new ClientEngine(settings);
     }
 
     public IList<TorrentManager> Torrents => _engine.Torrents;
+
+    /// <summary>Conexões simultâneas por torrent (o padrão da biblioteca é 60).</summary>
+    private static TorrentSettings PerTorrent() => new TorrentSettingsBuilder { MaximumConnections = 120 }.ToSettings();
 
     /// <summary>Adiciona por link magnet. A pasta já deve ter passado por <see cref="TorrentCore.ValidateSavePath"/>.</summary>
     public async Task<TorrentManager> AddMagnetAsync(string magnet, string savePath)
     {
         if (!TorrentCore.IsMagnet(magnet)) throw new ArgumentException("Link magnet inválido.", nameof(magnet));
         Directory.CreateDirectory(savePath);
-        var manager = await _engine.AddAsync(MagnetLink.Parse(magnet.Trim()), savePath);
+        var manager = await _engine.AddAsync(MagnetLink.Parse(magnet.Trim()), savePath, PerTorrent());
         await manager.StartAsync();
         return manager;
     }
@@ -36,7 +53,7 @@ public sealed class TorrentEngine : IAsyncDisposable
     {
         if (!File.Exists(torrentPath)) throw new FileNotFoundException("Arquivo .torrent não encontrado.", torrentPath);
         Directory.CreateDirectory(savePath);
-        var manager = await _engine.AddAsync(Torrent.Load(torrentPath), savePath);
+        var manager = await _engine.AddAsync(Torrent.Load(torrentPath), savePath, PerTorrent());
         await manager.StartAsync();
         return manager;
     }

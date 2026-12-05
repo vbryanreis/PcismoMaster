@@ -23,6 +23,9 @@ public static class TorrentCore
 
     public static bool IsMagnet(string? link) => link != null && MagnetRx.IsMatch(link.Trim());
 
+    /// <summary>Porta de escuta aceitável: 1024 a 65535 (portas abaixo são do sistema).</summary>
+    public static bool IsValidPort(int port) => port >= 1024 && port <= 65535;
+
     /// <summary>Confere a pasta de destino. Devolve a mensagem de erro para mostrar ao usuário, ou null quando está ok.</summary>
     public static string? ValidateSavePath(string? path)
     {
