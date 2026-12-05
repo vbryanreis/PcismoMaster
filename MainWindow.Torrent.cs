@@ -98,30 +98,93 @@ public partial class MainWindow
         RefreshTorrents();
     }
 
-    private TorrentManager? SelectedTorrent()
-    {
-        if (_torrent == null || TorrentList.SelectedIndex < 0) return null;
-        var list = _torrent.Torrents;
-        return TorrentList.SelectedIndex < list.Count ? list[TorrentList.SelectedIndex] : null;
-    }
+    private TorrentManager? SelectedTorrent() => (TorrentList.SelectedItem as TorrentRow)?.Manager;
 
     private void RefreshTorrents()
     {
         if (_torrent == null)
         {
-            TorrentList.ItemsSource = new List<string>();
+            TorrentList.ItemsSource = new List<TorrentRow>();
             TorrentStatus.Text = "Nenhum download ainda. Cole um link magnet ou escolha um arquivo .torrent.";
             return;
         }
-        int selected = TorrentList.SelectedIndex;
-        var rows = new List<string>();
-        foreach (var m in _torrent.Torrents)
-        {
-            string estado = m.State.ToString();
-            rows.Add($"{m.Name}  ·  {TorrentCore.FormatProgress(m.Progress / 100.0)}  ·  ↓ {TorrentCore.FormatRate(m.Monitor.DownloadRate)}  ·  ↑ {TorrentCore.FormatRate(m.Monitor.UploadRate)}  ·  {estado}");
-        }
+        // Guarda a linha escolhida para voltar a selecioná-la depois de atualizar a lista.
+        var keep = SelectedTorrent();
+        var rows = _torrent.Torrents.Select(TorrentRow.From).ToList();
         TorrentList.ItemsSource = rows;
-        if (selected >= 0 && selected < rows.Count) TorrentList.SelectedIndex = selected;
-        TorrentStatus.Text = rows.Count == 0 ? "Nenhum download na lista." : $"{rows.Count} download(s) na lista.";
+        if (keep != null) TorrentList.SelectedItem = rows.FirstOrDefault(r => r.Manager == keep);
+
+        if (rows.Count == 0)
+        {
+            TorrentStatus.Text = "Nenhum download na lista.";
+            return;
+        }
+        // Totais no rodapé, como a barra de status do qBittorrent.
+        long down = _torrent.Torrents.Sum(m => m.Monitor.DownloadRate);
+        long up = _torrent.Torrents.Sum(m => m.Monitor.UploadRate);
+        int seeds = _torrent.Torrents.Sum(m => m.Peers.Seeds);
+        int peers = _torrent.Torrents.Sum(m => m.Peers.Leechs);
+        TorrentStatus.Text = $"{rows.Count} download(s) · ↓ {TorrentCore.FormatRate(down)} · ↑ {TorrentCore.FormatRate(up)} · " +
+                             $"{seeds} seed(s) e {peers} peer(s) conectados";
     }
+}
+
+/// <summary>Uma linha da lista de torrents: já com os textos prontos para a tabela.</summary>
+public sealed class TorrentRow
+{
+    public required TorrentManager Manager { get; init; }
+    public string Name { get; init; } = "";
+    public string Size { get; init; } = "";
+    public double Fraction { get; init; }
+    public string Progress { get; init; } = "";
+    public string Status { get; init; } = "";
+    public string Down { get; init; } = "";
+    public string Up { get; init; } = "";
+    public string Eta { get; init; } = "";
+    public string Ratio { get; init; } = "";
+    public string Seeds { get; init; } = "";
+    public string Peers { get; init; } = "";
+    public string Known { get; init; } = "";
+
+    public static TorrentRow From(TorrentManager m)
+    {
+        // Antes dos metadados de um link magnet o tamanho ainda é desconhecido.
+        long size = m.Torrent?.Size ?? 0;
+        double fraction = Math.Clamp(m.Progress / 100.0, 0, 1);
+        long remaining = size > 0 ? (long)(size * (1 - fraction)) : 0;
+        long down = m.Monitor.DownloadRate;
+        string eta = m.Complete ? "Concluído"
+                   : size <= 0 ? "Obtendo dados…"
+                   : TorrentCore.FormatEta(remaining, down);
+        return new TorrentRow
+        {
+            Manager = m,
+            Name = m.Name,
+            Size = TorrentCore.FormatSize(size),
+            Fraction = fraction,
+            Progress = TorrentCore.FormatProgress(fraction),
+            Status = StatusText(m.State.ToString()),
+            Down = TorrentCore.FormatRate(down),
+            Up = TorrentCore.FormatRate(m.Monitor.UploadRate),
+            Eta = eta,
+            Ratio = TorrentCore.FormatRatio(m.Monitor.DataBytesSent, size),
+            Seeds = m.Peers.Seeds.ToString(),
+            Peers = m.Peers.Leechs.ToString(),
+            Known = (m.Peers.Seeds + m.Peers.Leechs + m.Peers.Available).ToString(),
+        };
+    }
+
+    private static string StatusText(string state) => state switch
+    {
+        "Downloading" => "Baixando",
+        "Seeding" => "Semeando",
+        "Paused" => "Pausado",
+        "Stopped" => "Parado",
+        "Stopping" => "Parando",
+        "Starting" => "Iniciando",
+        "Hashing" => "Verificando",
+        "Error" => "Erro",
+        "Metadata" => "Obtendo metadados",
+        _ => state
+    };
 }

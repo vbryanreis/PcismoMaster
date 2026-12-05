@@ -48,6 +48,41 @@ public static class TorrentCore
         return (bytesPerSecond / 1073741824.0).ToString("F2", CultureInfo.CurrentCulture) + " GB/s";
     }
 
+    /// <summary>Tamanho legível, por exemplo "845 MB" ou "2,31 GB". Zero ou negativo vira "—".</summary>
+    public static string FormatSize(long bytes)
+    {
+        if (bytes <= 0) return "—";
+        string[] units = { "B", "KB", "MB", "GB", "TB" };
+        double v = bytes;
+        int i = 0;
+        while (v >= 1024 && i < units.Length - 1) { v /= 1024; i++; }
+        string digits = v < 10 ? "F2" : v < 100 ? "F1" : "F0";
+        return v.ToString(digits, CultureInfo.CurrentCulture) + " " + units[i];
+    }
+
+    /// <summary>
+    /// Tempo que falta para terminar, no estilo do qBittorrent: "45 s", "3 min 10 s", "2 h 05 min", "1 d 4 h".
+    /// Sem velocidade mostra "∞"; sem nada para baixar mostra "—".
+    /// </summary>
+    public static string FormatEta(long remainingBytes, long bytesPerSecond)
+    {
+        if (remainingBytes <= 0) return "—";
+        if (bytesPerSecond <= 0) return "∞";
+        long s = remainingBytes / bytesPerSecond;
+        long d = s / 86400, h = s % 86400 / 3600, m = s % 3600 / 60, sec = s % 60;
+        if (d > 0) return $"{d} d {h} h";
+        if (h > 0) return $"{h} h {m:00} min";
+        if (m > 0) return $"{m} min {sec:00} s";
+        return $"{sec} s";
+    }
+
+    /// <summary>Razão de compartilhamento (enviado ÷ tamanho), com duas casas: "1,25".</summary>
+    public static string FormatRatio(long uploadedBytes, long sizeBytes)
+    {
+        if (sizeBytes <= 0 || uploadedBytes <= 0) return "0,00";
+        return ((double)uploadedBytes / sizeBytes).ToString("F2", CultureInfo.CurrentCulture);
+    }
+
     /// <summary>Progresso de 0 a 1 mostrado como "45,2%". Valores fora da faixa são limitados.</summary>
     public static string FormatProgress(double fraction)
     {
