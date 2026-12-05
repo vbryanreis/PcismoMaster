@@ -8,6 +8,7 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
 - Um atributo que passa do limite do fabricante deixa o disco como crítico; setores realocados, pendentes ou não corrigíveis deixam em atenção.
 - Só leitura: o programa não grava nada no disco. NVMe e USB não expõem essa tabela ao Windows, então ficam só com os dados da API de armazenamento, como antes.
 - Testes do leitor da tabela com dados sintéticos (ordem dos bytes, estados e limites).
+- Página Discos relê os discos sozinha a cada minuto enquanto estiver aberta.
 
 ## 0.26.0
 

@@ -300,7 +300,7 @@ public partial class MainWindow : Window
         switch (page)
         {
             case "PageDash": UpdateDashboard(); break;
-            case "PageDisks": RefreshDiskHealth(); break;
+            case "PageDisks": RefreshDiskHealth(); StartDiskAutoRefresh(); break;
             case "PageEnergy": RefreshEnergy(); break;
             case "PageOc": UpdateOcGpuState(); UpdateRecentErrors(); break;
             case "PageInteg": InitInteg(); break;

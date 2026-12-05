@@ -14,6 +14,19 @@ public partial class MainWindow
     // ================= Saúde dos discos =================
 
     private bool _diskHealthBusy;
+    private DispatcherTimer? _diskTimer;
+
+    /// <summary>Relê os discos a cada minuto enquanto a página Discos estiver aberta. Mais frequente pesaria no disco, por isso não é.</summary>
+    private void StartDiskAutoRefresh()
+    {
+        if (_diskTimer != null) return;
+        _diskTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(60) };
+        _diskTimer.Tick += (_, _) =>
+        {
+            if (PageDisks.Visibility == Visibility.Visible && !_diskHealthBusy) RefreshDiskHealth();
+        };
+        _diskTimer.Start();
+    }
 
     private async void RefreshDiskHealth()
     {
