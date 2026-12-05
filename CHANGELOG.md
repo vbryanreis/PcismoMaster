@@ -2,6 +2,15 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.26.0
+
+- **Nova cara do tema atual** (o Legacy não muda):
+  - paleta grafite, mais clara e em camadas, parecida com painéis de ferramentas de design;
+  - cartões e botões com cantos arredondados (antes eram retos), e o item selecionado do menu em pílula;
+  - destaque roxo nos botões principais, com texto branco.
+- Os cantos arredondados passam a valer no tema atual pelos tokens `R*` do Theme.xaml; o Legacy continua com os valores da 0.12.0.
+- Teste dos cantos ajustado: exige cantos arredondados nos dois temas, em vez de cantos zerados no atual.
+
 ## 0.25.0
 
 - **Nova aba FERRAMENTAS · Torrent**, para baixar sem precisar de outro programa:
