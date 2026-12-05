@@ -709,6 +709,36 @@ Test("Language: translations file is well formed, keeps CAPS and translates each
     Assert(ResetExplode.Modular.Loc.T("texto que não existe", "en") == "texto que não existe");
     Assert(ResetExplode.Modular.Loc.T("Pesquisar", "pt") == "Pesquisar");
 });
+Test("Torrent: only well-formed magnet links with a btih hash are accepted", () => {
+    Assert(TorrentCore.IsMagnet("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"));
+    Assert(TorrentCore.IsMagnet("magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ234567&dn=teste&tr=udp://x:1"));
+    Assert(!TorrentCore.IsMagnet("http://exemplo.com/arquivo.torrent"));
+    Assert(!TorrentCore.IsMagnet("magnet:?xt=urn:btih:curto"));
+    Assert(!TorrentCore.IsMagnet("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567 e lixo"));
+    Assert(!TorrentCore.IsMagnet(null));
+});
+Test("Torrent: save folder must be a full path, not a drive root, and not a system folder", () => {
+    Assert(TorrentCore.ValidateSavePath(@"D:\Downloads\Torrents") == null);
+    Assert(TorrentCore.ValidateSavePath(@"  D:\Jogos\Torrents  ") == null);
+    Assert(TorrentCore.ValidateSavePath("") != null);
+    Assert(TorrentCore.ValidateSavePath(null) != null);
+    Assert(TorrentCore.ValidateSavePath(@"relativo\pasta") != null);
+    Assert(TorrentCore.ValidateSavePath(@"D:\") != null);
+    Assert(TorrentCore.ValidateSavePath(@"D:") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\Windows") != null);
+    Assert(TorrentCore.ValidateSavePath(@"c:\windows\temp") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\Program Files\App") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\ProgramData") != null);
+    Assert(TorrentCore.ValidateSavePath(@"C:\Users\Pedro\Downloads") == null);
+});
+Test("Torrent: speed and progress are readable and clamped", () => {
+    Assert(TorrentCore.FormatRate(512 * 1024).EndsWith("KB/s"));
+    Assert(TorrentCore.FormatRate(1572864).EndsWith("MB/s"));
+    Assert(TorrentCore.FormatRate(-5).StartsWith("0"));
+    Assert(TorrentCore.FormatProgress(0.452).StartsWith("45"));
+    Assert(TorrentCore.FormatProgress(2.0).StartsWith("100"));
+    Assert(TorrentCore.FormatProgress(double.NaN).StartsWith("0"));
+});
 Console.WriteLine($"{passed} tests passed. No production tweaks applied.");
 Directory.Delete(temp, true);
 

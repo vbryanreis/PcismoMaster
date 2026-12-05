@@ -2,6 +2,16 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.24.0
+
+- **Nova aba FERRAMENTAS · Torrent**, para baixar sem precisar de outro programa:
+  - adicionar por **link magnet** ou por **arquivo .torrent**;
+  - escolher a pasta de destino (fica em Downloads\Torrents por padrão), com validação: precisa ser um caminho completo, não a raiz do disco e não uma pasta do sistema;
+  - acompanhar progresso, velocidade de download e envio, e o estado de cada download, atualizado a cada 2 segundos;
+  - **pausar**, **retomar** e **remover da lista** (os arquivos já baixados ficam na pasta).
+- O motor usa a biblioteca **MonoTorrent** (licença MIT). O código do qBittorrent não foi usado, porque ele é GPL.
+- Testes novos da validação de link magnet, da pasta de destino e da formatação de velocidade e progresso.
+
 ## 0.22.1
 
 - O overlay ignora eventos de teste do DirectX e conta uma única cadeia de apresentação por jogo para evitar FPS duplicado.
