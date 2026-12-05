@@ -136,6 +136,7 @@ public partial class MainWindow : Window
         ApplyPageLayout();
         FlatIcons.ApplyToNav(GrpTweakItems.Parent as Panel ?? GrpTweakItems);
         SetupTweakSteps();
+        InitNavTooltips();
 
         StateChanged += (_, _) =>
         {

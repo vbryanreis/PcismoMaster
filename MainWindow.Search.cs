@@ -109,6 +109,16 @@ public partial class MainWindow
         _topPopup.IsOpen = true;
     }
 
+    /// <summary>Ao passar o mouse sobre um item do menu, mostra o que a página faz (a mesma descrição do catálogo da busca).</summary>
+    private void InitNavTooltips()
+    {
+        foreach (var p in PageCatalog.Pages)
+        {
+            if (FindName(p.Nav) is RadioButton r && r.ToolTip == null && p.Description.Length > 0)
+                r.ToolTip = $"{p.Title}: {p.Description}";
+        }
+    }
+
     private void OpenFromTop(string nav)
     {
         if (_topPopup != null) _topPopup.IsOpen = false;
