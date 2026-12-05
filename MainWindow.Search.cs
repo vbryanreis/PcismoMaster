@@ -109,6 +109,25 @@ public partial class MainWindow
         _topPopup.IsOpen = true;
     }
 
+    /// <summary>Um bloco por grupo do menu, no Início. Cada um abre a primeira página do grupo.</summary>
+    private static readonly HomeTask[] GroupTasks =
+    {
+        new("MASTER", "Peças, sensores, placa de vídeo, discos, energia e rede.", "NavSystem", "", "Accent"),
+        new("MANUTENÇÃO", "Reparos do Windows e revisão.", "NavMaint", "", "AccentCyan"),
+        new("TWEAKING", "Passo a passo para depois de formatar, de 01 a 16.", "NavOptStart", "", "TempWarn"),
+        new("JOGOS", "Seus jogos, promoções, FPS estimado e overlay.", "NavLauncher", "", "ChartGpu"),
+        new("DESEMPENHO", "Benchmark, stress test e overclock.", "NavBench", "", "TempHot"),
+        new("FERRAMENTAS", "Inicialização, apps, desinstalar e utilidades.", "NavStartup", "", "Accent"),
+        new("MAKER", "Portas e drivers seriais para Arduino e ESP.", "NavMakerPorts", "", "AccentCyan"),
+    };
+
+    /// <summary>Deixa aberto só o grupo da página atual; os outros recolhem para o menu ficar curto.</summary>
+    private void CollapseOtherGroups(ToggleButton keep)
+    {
+        foreach (var g in new[] { GrpExplode, GrpMaint, GrpTweak, GrpGames, GrpPerf, GrpTools, GrpMaker })
+            if (g != keep) g.IsChecked = false;
+    }
+
     /// <summary>Ao passar o mouse sobre um item do menu, mostra o que a página faz (a mesma descrição do catálogo da busca).</summary>
     private void InitNavTooltips()
     {

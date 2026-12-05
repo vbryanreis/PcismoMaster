@@ -284,6 +284,7 @@ public partial class MainWindow : Window
             && FindName(items[..^5]) is System.Windows.Controls.Primitives.ToggleButton group)
         {
             group.IsChecked = true;
+            CollapseOtherGroups(group);
             SetBreadcrumb(group.Content?.ToString() ?? "", name);
         }
         else SetBreadcrumb("", name);

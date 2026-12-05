@@ -7,6 +7,9 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
 - **Trilha no topo**: a barra de título mostra onde você está, como `TWEAKING › Privacidade`, com o grupo em roxo e a página em destaque.
 - **Busca de funções na barra de cima**, disponível em qualquer tela: digite e veja as páginas que batem; Enter abre a primeira, Esc limpa. Usa o mesmo catálogo da busca do Início (nome, descrição e palavras-chave) e respeita o modo Simples/Avançado.
 - **Dica ao passar o mouse** em cada item do menu, com o que a página faz (a mesma descrição do catálogo).
+- **Menu mais curto**: só o grupo da página aberta fica expandido; os outros recolhem sozinhos.
+- **Cabeçalho da página** com o nome da função em destaque e o que ela faz. Passa a aparecer também no modo Avançado; quem escondeu pode trazer de volta pelo Início.
+- **Início com os grupos** (MASTER, MANUTENÇÃO, TWEAKING, JOGOS, DESEMPENHO, FERRAMENTAS, MAKER), cada bloco abre a primeira página do grupo.
 
 ## 0.22.1
 

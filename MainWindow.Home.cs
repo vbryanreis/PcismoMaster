@@ -39,6 +39,11 @@ public partial class MainWindow
         foreach (var t in PageCatalog.Tasks) tiles.Children.Add(TaskTile(t));
         HomeHost.Children.Add(tiles);
 
+        HomeHost.Children.Add(new TextBlock { Text = "GRUPOS DO PROGRAMA", Style = (Style)FindResource("Label"), Margin = new Thickness(0, 26, 0, 10) });
+        var groups = new WrapPanel();
+        foreach (var g in GroupTasks) groups.Children.Add(TaskTile(g));
+        HomeHost.Children.Add(groups);
+
         // Explicação dos modos, com o botão de trocar.
         var modeCard = new Border { Style = (Style)FindResource("CardBorder"), Margin = new Thickness(0, 18, 12, 0), MaxWidth = 960, HorizontalAlignment = HorizontalAlignment.Left };
         var mc = new StackPanel();
@@ -50,7 +55,7 @@ public partial class MainWindow
         row.Children.Add(toggle);
         var help = new Button { Style = (Style)FindResource("OutlineButton"), Padding = new Thickness(16, 8, 16, 8), Content = "Mostrar as explicações no topo das páginas" };
         help.Click += (_, _) => { _settings.HidePageHelp = false; _settings.Save(); help.Visibility = Visibility.Collapsed; };
-        help.Visibility = _settings.HidePageHelp && !Advanced ? Visibility.Visible : Visibility.Collapsed;
+        help.Visibility = _settings.HidePageHelp ? Visibility.Visible : Visibility.Collapsed;
         row.Children.Add(help);
         mc.Children.Add(row);
         modeCard.Child = mc;
@@ -186,7 +191,7 @@ public partial class MainWindow
         var current = PageCatalog.Pages.FirstOrDefault(p => FindName(p.Nav) is RadioButton { IsChecked: true });
         if (current is { Advanced: true } && !adv) NavHome.IsChecked = true;
         UpdatePageHelp(current?.Nav);
-        if (_homeHelpButton != null) _homeHelpButton.Visibility = _settings.HidePageHelp && !adv ? Visibility.Visible : Visibility.Collapsed;
+        if (_homeHelpButton != null) _homeHelpButton.Visibility = _settings.HidePageHelp ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // ---------------- Explicação no topo da página ----------------
@@ -195,9 +200,15 @@ public partial class MainWindow
     {
         var info = nav == null ? null : PageCatalog.ByNav(nav);
         // No modo avançado a faixa some: o subtítulo da página já diz o mesmo. No simples, ajuda quem está começando.
-        bool show = info != null && nav != "NavHome" && !_settings.HidePageHelp && !Advanced;
+        // Vale nos dois modos: o nome da função em destaque e o que ela faz. Quem esconde pode trazer de volta pelo Início.
+        bool show = info != null && nav != "NavHome" && !_settings.HidePageHelp;
         PageHelp.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        if (show) PageHelpText.Text = info!.Description;
+        if (show)
+        {
+            PageHelpText.Inlines.Clear();
+            PageHelpText.Inlines.Add(new System.Windows.Documents.Run(info!.Title + "  ") { FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Fg") });
+            PageHelpText.Inlines.Add(new System.Windows.Documents.Run(info.Description));
+        }
     }
 
     private void PageHelpHide_Click(object sender, RoutedEventArgs e)
