@@ -4,6 +4,9 @@ A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs
 
 ## Não lançado
 
+- **Torrent não some mais ao fechar o programa.** A lista é salva (links magnet e cópias dos arquivos .torrent, em %AppData%\PcismoMaster\torrents). Ao abrir de novo, os downloads voltam sozinhos, e os pausados continuam pausados. Ao fechar, o programa espera até 5 s para o motor gravar o progresso.
+- **Aba Torrent redesenhada:** cabeçalho com resumo, cartão de adicionar com link, arquivo, pasta e porta na mesma faixa, barra de ações acima da lista e tabela com cabeçalhos e seleção no tom do app.
+
 - **Instalar o driver não aplica mais ajustes sozinho.** Ao instalar o driver da NVIDIA (normal ou enxuto), o programa só instala o driver e o Painel NVIDIA e o Profile Inspector. Os ajustes da aba de placa de vídeo são aplicados só quando você marca e clica em aplicar.
 
 ## 0.29.0

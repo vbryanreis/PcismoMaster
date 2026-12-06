@@ -112,6 +112,7 @@ public partial class MainWindow : Window
         // A janela aparece já; as coletas pesadas (WMI, sensores, GPU) rodam em paralelo fora da thread da janela.
         Loaded += async (_, _) => await LoadHardwareAsync();
         Loaded += async (_, _) => await WinUpdateStartupCheckAsync();
+        Loaded += (_, _) => _ = RestoreTorrentsAsync(); // volta com os downloads da última sessão
         InitAccount();
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -165,7 +166,8 @@ public partial class MainWindow : Window
             _monitor.Dispose();
             // Para os downloads e grava o estado sem travar a janela (o fechamento não espera o motor).
             _torrentTimer?.Stop();
-            if (_torrent != null) { _ = _torrent.DisposeAsync().AsTask(); _torrent = null; }
+            // Espera até 5 s o motor parar e gravar o progresso; a thread de fundo evita travar a janela.
+            if (_torrent != null) { try { Task.Run(() => _torrent.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5)); } catch { } _torrent = null; }
         };
     }
 
