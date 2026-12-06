@@ -58,7 +58,8 @@ public partial class MainWindow
             MessageBox.Show(this, "Esse não parece um link magnet válido. Ele começa com magnet:?xt=urn:btih:", "Torrent", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
-        await AddTorrentAsync(() => Engine().AddMagnetAsync(link, TorrentFolder.Text.Trim()), "link magnet");
+        var entry = new TorrentEntry { Magnet = link, SavePath = TorrentFolder.Text.Trim() };
+        await AddTorrentAsync(() => Engine().AddMagnetAsync(link, entry.SavePath), "link magnet", entry);
         TorrentMagnet.Clear();
     }
 
@@ -66,11 +67,47 @@ public partial class MainWindow
     {
         var dlg = new OpenFileDialog { Title = "Escolha o arquivo .torrent", Filter = "Arquivo torrent (*.torrent)|*.torrent" };
         if (dlg.ShowDialog(this) != true) return;
-        string file = dlg.FileName;
-        await AddTorrentAsync(() => Engine().AddFileAsync(file, TorrentFolder.Text.Trim()), "arquivo .torrent");
+        string file;
+        try { file = CopyTorrentToAppFolder(dlg.FileName); }
+        catch (Exception ex) { MessageBox.Show(this, "Não consegui copiar o arquivo .torrent: " + ex.Message, "Torrent", MessageBoxButton.OK, MessageBoxImage.Error); return; }
+        var entry = new TorrentEntry { TorrentFile = file, SavePath = TorrentFolder.Text.Trim() };
+        await AddTorrentAsync(() => Engine().AddFileAsync(file, entry.SavePath), "arquivo .torrent", entry);
     }
 
-    private async Task AddTorrentAsync(Func<Task<TorrentManager>> add, string origem)
+    /// <summary>Pasta própria do programa com a cópia dos .torrent: o download continua mesmo que o arquivo original seja apagado.</summary>
+    private static string TorrentsFolder() => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PcismoMaster", "torrents");
+
+    private static string CopyTorrentToAppFolder(string source)
+    {
+        Directory.CreateDirectory(TorrentsFolder());
+        string target = Path.Combine(TorrentsFolder(), Guid.NewGuid().ToString("N") + ".torrent");
+        File.Copy(source, target);
+        return target;
+    }
+
+    private void SaveTorrents() { try { _settings.Save(); } catch { } }
+
+    /// <summary>Ao abrir o programa, volta com os downloads da lista (pausados continuam pausados).</summary>
+    private async Task RestoreTorrentsAsync()
+    {
+        var problemas = new List<string>();
+        foreach (var e in _settings.Torrents.ToList())
+        {
+            try
+            {
+                var m = e.Magnet.Length > 0
+                    ? await Engine().AddMagnetAsync(e.Magnet, e.SavePath)
+                    : await Engine().AddFileAsync(e.TorrentFile, e.SavePath);
+                if (e.Paused) await Engine().PauseAsync(m);
+            }
+            catch (Exception ex) { problemas.Add($"{(e.Magnet.Length > 0 ? "link magnet" : "arquivo .torrent")}: {ex.Message}"); }
+        }
+        RefreshTorrents();
+        if (problemas.Count > 0 && TorrentStatus != null)
+            TorrentStatus.Text = "Não consegui retomar " + problemas.Count + " download(s): " + string.Join(" · ", problemas);
+    }
+
+    private async Task AddTorrentAsync(Func<Task<TorrentManager>> add, string origem, TorrentEntry entry)
     {
         string? erro = TorrentCore.ValidateSavePath(TorrentFolder.Text);
         if (erro != null)
@@ -80,7 +117,9 @@ public partial class MainWindow
         }
         try
         {
-            await add();
+            var m = await add();
+            entry.Id = TorrentEngine.IdOf(m);
+            if (!_settings.Torrents.Any(t => t.Id == entry.Id)) { _settings.Torrents.Add(entry); SaveTorrents(); }
             TorrentStatus.Text = $"Adicionado pelo {origem}. Os arquivos vão para {TorrentFolder.Text.Trim()}.";
             AddEvent("", "TORRENT", "Download adicionado", origem);
         }
@@ -95,6 +134,7 @@ public partial class MainWindow
     {
         if (SelectedTorrent() is not TorrentManager m || _torrent == null) return;
         await _torrent.PauseAsync(m);
+        SetPausedSaved(m, true);
         RefreshTorrents();
     }
 
@@ -102,6 +142,7 @@ public partial class MainWindow
     {
         if (SelectedTorrent() is not TorrentManager m || _torrent == null) return;
         await _torrent.ResumeAsync(m);
+        SetPausedSaved(m, false);
         RefreshTorrents();
     }
 
@@ -110,8 +151,20 @@ public partial class MainWindow
         if (SelectedTorrent() is not TorrentManager m || _torrent == null) return;
         if (MessageBox.Show(this, $"Remover \"{m.Name}\" da lista?\n\nOs arquivos já baixados continuam na pasta.", "Torrent",
                             MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+        string id = TorrentEngine.IdOf(m);
         await _torrent.RemoveAsync(m);
+        _settings.Torrents.RemoveAll(t => t.Id == id);
+        SaveTorrents();
         RefreshTorrents();
+    }
+
+    private void SetPausedSaved(TorrentManager m, bool paused)
+    {
+        string id = TorrentEngine.IdOf(m);
+        var e = _settings.Torrents.FirstOrDefault(t => t.Id == id);
+        if (e == null) return;
+        e.Paused = paused;
+        SaveTorrents();
     }
 
     private TorrentManager? SelectedTorrent() => (TorrentList.SelectedItem as TorrentRow)?.Manager;
@@ -122,6 +175,7 @@ public partial class MainWindow
         {
             TorrentList.ItemsSource = new List<TorrentRow>();
             TorrentStatus.Text = "Nenhum download ainda. Cole um link magnet ou escolha um arquivo .torrent.";
+            TorrentSummary.Text = "";
             return;
         }
         // Guarda a linha escolhida para voltar a selecioná-la depois de atualizar a lista.
@@ -133,8 +187,10 @@ public partial class MainWindow
         if (rows.Count == 0)
         {
             TorrentStatus.Text = "Nenhum download na lista.";
+            TorrentSummary.Text = "";
             return;
         }
+        TorrentSummary.Text = $"{rows.Count} na lista · {rows.Count(r => r.Status == "Baixando")} baixando · {rows.Count(r => r.Status == "Pausado")} pausado(s)";
         // Totais no rodapé, como a barra de status do qBittorrent.
         long down = _torrent.Torrents.Sum(m => m.Monitor.DownloadRate);
         long up = _torrent.Torrents.Sum(m => m.Monitor.UploadRate);

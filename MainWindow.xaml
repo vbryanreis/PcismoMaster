@@ -3372,48 +3372,99 @@
 
                 <!-- ===== FERRAMENTAS · Utilidades (baixar vídeos + Finder) ===== -->
                 <ScrollViewer x:Name="PageTorrent" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="36,30,36,30">
-                        <StackPanel Margin="0,0,0,20">
-                            <TextBlock Text="Torrent" Style="{StaticResource H1}"/>
-                            <TextBlock Text="Baixe por link magnet ou arquivo .torrent, sem precisar de outro programa" Style="{StaticResource Sub}" TextWrapping="Wrap"/>
-                        </StackPanel>
-
-                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,22">
+                    <StackPanel Margin="36,28,36,28">
+                        <Grid Margin="0,0,0,18">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Link magnet" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                                <Grid Margin="0,0,0,12">
+                                <TextBlock Text="Torrent" Style="{StaticResource H1}"/>
+                                <TextBlock Text="Baixe por link magnet ou arquivo .torrent. Os downloads voltam sozinhos ao abrir o programa." Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TorrentSummary" Grid.Column="1" VerticalAlignment="Bottom" Foreground="{DynamicResource Muted}" FontSize="12"/>
+                        </Grid>
+
+                        <!-- Adicionar: link magnet e arquivo, com pasta e porta em uma faixa só -->
+                        <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="ADICIONAR" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Muted}" Margin="0,0,0,10"/>
+                                <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="TorrentMagnet" Padding="8,6" VerticalContentAlignment="Center"/>
-                                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="Adicionar" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentAddMagnet_Click"/>
+                                    <TextBox x:Name="TorrentMagnet" Padding="10,7" VerticalContentAlignment="Center" ToolTip="Cole aqui um link magnet (magnet:?xt=urn:btih:…)"/>
+                                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="Adicionar link" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentAddMagnet_Click"/>
+                                    <Button Grid.Column="2" Style="{StaticResource OutlineButton}" Content="Arquivo .torrent…" Padding="14,8" Margin="8,0,0,0" Click="BtnTorrentAddFile_Click"/>
                                 </Grid>
-                                <TextBlock Text="Pasta de destino" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                                <Grid Margin="0,0,0,12">
+                                <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="140"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="TorrentFolder" Padding="8,6" VerticalContentAlignment="Center"/>
-                                    <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="Escolher pasta" Padding="16,8" Margin="10,0,0,0" Click="BtnTorrentBrowse_Click"/>
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="Pasta de destino" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="TorrentFolder" Padding="10,6" VerticalContentAlignment="Center"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="Escolher…" Padding="14,6" VerticalAlignment="Bottom" Click="BtnTorrentBrowse_Click"/>
+                                    <StackPanel Grid.Column="2" Margin="12,0,0,0">
+                                        <TextBlock Text="Porta de escuta" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,0,0,4"
+                                                   ToolTip="Libere esta porta TCP no roteador (ou deixe o UPnP ligado). Padrão 6881."/>
+                                        <TextBox x:Name="TorrentPortBox" Padding="10,6" VerticalContentAlignment="Center" LostFocus="TorrentPortBox_LostFocus"
+                                                 ToolTip="Libere esta porta TCP no roteador (ou deixe o UPnP ligado). Vale ao reabrir o programa."/>
+                                    </StackPanel>
                                 </Grid>
-                                <TextBlock Text="Porta de escuta (para peers conectarem em você)" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                                <TextBox x:Name="TorrentPortBox" Width="110" Padding="8,6" HorizontalAlignment="Left" Margin="0,0,0,6"
-                                         ToolTip="Libere esta porta TCP no roteador (ou deixe o UPnP ligado). Vale ao reabrir o programa."
-                                         LostFocus="TorrentPortBox_LostFocus"/>
-                                <TextBlock Text="Padrão 6881. Porta liberada = mais peers conectam, e a velocidade sobe." Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,0,12" TextWrapping="Wrap"/>
-                                <Button Style="{StaticResource OutlineButton}" Content="Adicionar arquivo .torrent" Padding="16,8" HorizontalAlignment="Left" Click="BtnTorrentAddFile_Click"/>
                             </StackPanel>
                         </Border>
 
-                        <TextBlock x:Name="TorrentStatus" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <!-- Barra de ações: a seleção na lista vale para estes botões -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource OutlineButton}" Content="▶  Retomar" Padding="14,7" Margin="0,0,8,0" Click="BtnTorrentResume_Click"/>
+                                <Button Style="{StaticResource OutlineButton}" Content="❚❚  Pausar" Padding="14,7" Margin="0,0,8,0" Click="BtnTorrentPause_Click"/>
+                                <Button Style="{StaticResource OutlineButton}" Content="✕  Remover da lista" Padding="14,7" Click="BtnTorrentRemove_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TorrentStatus" Grid.Column="1" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"
+                                       VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right" FontSize="12"/>
+                        </Grid>
                         <DataGrid x:Name="TorrentList" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
-                                  CanUserSortColumns="False" CanUserResizeRows="False" MinRowHeight="26" FontSize="12"
-                                  GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                                  CanUserSortColumns="False" CanUserResizeRows="False" CanUserAddRows="False" MinRowHeight="36" FontSize="12.5"
+                                  GridLinesVisibility="None" HeadersVisibility="Column" HorizontalGridLinesBrush="{DynamicResource Line}"
                                   Background="{DynamicResource Panel}" Foreground="{DynamicResource Fg}"
-                                  BorderBrush="{DynamicResource Line}" BorderThickness="1" RowBackground="{DynamicResource Card}"
-                                  Height="340" Margin="0,0,0,12">
+                                  BorderBrush="{DynamicResource Line}" BorderThickness="1" RowBackground="{DynamicResource Panel}"
+                                  AlternatingRowBackground="{DynamicResource Card}" ScrollViewer.CanContentScroll="True"
+                                  MinHeight="300" Margin="0,0,0,12">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="{DynamicResource Card}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+                                    <Setter Property="FontSize" Value="11.5"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.CellStyle>
+                                <Style TargetType="DataGridCell">
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Padding" Value="8,4"/>
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource Hover}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource Fg}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.CellStyle>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="*" MinWidth="200"/>
                                 <DataGridTextColumn Header="Tamanho" Binding="{Binding Size}" Width="90"/>
@@ -3442,11 +3493,6 @@
                                                     ToolTipService.ToolTip="Quantos peers o programa conhece, conectados ou não."/>
                             </DataGrid.Columns>
                         </DataGrid>
-                        <WrapPanel>
-                            <Button Style="{StaticResource OutlineButton}" Content="Pausar" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentPause_Click"/>
-                            <Button Style="{StaticResource OutlineButton}" Content="Retomar" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentResume_Click"/>
-                            <Button Style="{StaticResource OutlineButton}" Content="Remover da lista" Padding="16,8" Margin="0,0,10,0" Click="BtnTorrentRemove_Click"/>
-                        </WrapPanel>
                     </StackPanel>
                 </ScrollViewer>
                 <ScrollViewer x:Name="PageUtil" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">

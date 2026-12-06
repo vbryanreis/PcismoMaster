@@ -35,6 +35,9 @@ public sealed class TorrentEngine : IAsyncDisposable
 
     public IList<TorrentManager> Torrents => _engine.Torrents;
 
+    /// <summary>Identificador do torrent (hash em hexadecimal). Serve para achar a entrada salva.</summary>
+    public static string IdOf(TorrentManager manager) => manager.InfoHashes.V1OrV2.ToHex();
+
     /// <summary>Conexões simultâneas por torrent (o padrão da biblioteca é 60).</summary>
     private static TorrentSettings PerTorrent() => new TorrentSettingsBuilder { MaximumConnections = 120 }.ToSettings();
 
