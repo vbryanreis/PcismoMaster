@@ -73,7 +73,8 @@ public partial class MainWindow
             DebloatStatus.Text = $"Instalando o driver {version} em silêncio… (pode levar alguns minutos; a tela vai piscar)";
             int code = await GraphicsTweaks.InstallNvidiaSilentAsync(file, CancellationToken.None);
             string settings = "";
-            if (code == 0) { DebloatStatus.Text = "Driver instalado. Aplicando as configurações marcadas…"; settings = " " + await ApplyAfterInstallAsync(); }
+            // Só o driver: os ajustes não são aplicados sozinhos. Você marca e aplica na aba quando quiser.
+            if (code == 0) settings = " Nenhum ajuste foi aplicado: marque e aplique na aba de placa de vídeo quando quiser.";
             DebloatStatus.Text = "Instalando o Painel de Controle NVIDIA e o Profile Inspector mais recente…";
             string panel = " " + await NvidiaTools.AfterDriverInstallAsync(CancellationToken.None);
             UpdateNvToolsInfo();

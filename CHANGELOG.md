@@ -2,6 +2,10 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## Não lançado
+
+- **Instalar o driver não aplica mais ajustes sozinho.** Ao instalar o driver da NVIDIA (normal ou enxuto), o programa só instala o driver e o Painel NVIDIA e o Profile Inspector. Os ajustes da aba de placa de vídeo são aplicados só quando você marca e clica em aplicar.
+
 ## 0.29.0
 
 - **Torrent com cara de cliente de verdade**: a lista virou uma tabela, no estilo do qBittorrent e do µTorrent, com nome, tamanho, progresso (barra e %), estado, velocidade de download e de upload, **tempo restante**, razão de compartilhamento, **seeds**, **peers** e **peers conhecidos**.
