@@ -25,7 +25,7 @@ public sealed class TorrentEngine : IAsyncDisposable
         {
             ListenEndPoints = new Dictionary<string, IPEndPoint> { ["ipv4"] = new IPEndPoint(IPAddress.Any, port) },
             AllowPortForwarding = true,
-            MaximumConnections = 300,
+            MaximumConnections = 100,
             MaximumHalfOpenConnections = 50,
             DiskCacheBytes = 96 * 1024 * 1024,
             MaximumOpenFiles = 200,
@@ -38,8 +38,9 @@ public sealed class TorrentEngine : IAsyncDisposable
     /// <summary>Identificador do torrent (hash em hexadecimal). Serve para achar a entrada salva.</summary>
     public static string IdOf(TorrentManager manager) => manager.InfoHashes.V1OrV2.ToHex();
 
-    /// <summary>Conexões simultâneas por torrent (o padrão da biblioteca é 60).</summary>
-    private static TorrentSettings PerTorrent() => new TorrentSettingsBuilder { MaximumConnections = 120 }.ToSettings();
+    /// <summary>Conexões simultâneas por torrent (o padrão da biblioteca é 60). Mais peers significam mais blocos
+    /// pequenos gravados ao mesmo tempo, o que lota o disco (100%) sem ganho proporcional de velocidade.</summary>
+    private static TorrentSettings PerTorrent() => new TorrentSettingsBuilder { MaximumConnections = 40 }.ToSettings();
 
     /// <summary>Adiciona por link magnet. A pasta já deve ter passado por <see cref="TorrentCore.ValidateSavePath"/>.</summary>
     public async Task<TorrentManager> AddMagnetAsync(string magnet, string savePath)
