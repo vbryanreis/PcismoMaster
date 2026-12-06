@@ -132,7 +132,8 @@ public partial class MainWindow
             }
             InitDebloat(_debloatVendors);
             string settings = "";
-            if (code == 0) { DebloatStatus.Text = "Driver instalado. Aplicando as configurações marcadas no cartão acima…"; settings = " " + await ApplyAfterInstallAsync(); }
+            // Só o driver: os ajustes não são aplicados sozinhos. Você marca e aplica na aba quando quiser.
+            if (code == 0) settings = " Nenhum ajuste foi aplicado: marque e aplique na aba de placa de vídeo quando quiser.";
             DebloatStatus.Text = (code == 0 ? "Driver instalado do jeito enxuto." : $"O instalador terminou com o código {code}; confira o driver no Gerenciador de Dispositivos.")
                                  + (errors.Count > 0 ? $" {errors.Count} limpeza(s) falharam: " + string.Join(" · ", errors) + "." : "")
                                  + settings + panel + " Reinicie para terminar.";
