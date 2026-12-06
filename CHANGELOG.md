@@ -2,7 +2,7 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
-## Não lançado
+## 0.30.0
 
 - **Torrent não some mais ao fechar o programa.** A lista é salva (links magnet e cópias dos arquivos .torrent, em %AppData%\PcismoMaster\torrents). Ao abrir de novo, os downloads voltam sozinhos, e os pausados continuam pausados. Ao fechar, o programa espera até 5 s para o motor gravar o progresso.
 - **Aba Torrent redesenhada:** cabeçalho com resumo, cartão de adicionar com link, arquivo, pasta e porta na mesma faixa, barra de ações acima da lista e tabela com cabeçalhos e seleção no tom do app.
