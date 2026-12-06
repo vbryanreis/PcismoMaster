@@ -2,7 +2,7 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
-## Não lançado
+## 0.30.1
 
 - **Torrent não derruba mais o programa.** Clicar em Pausar, Retomar ou Remover logo após outra ação fazia o MonoTorrent lançar erro ("Stopping") e o app fechava. Agora a ação espera o torrent parar, ignora o que não se aplica e mostra o erro no rodapé se algo ainda falhar.
 
