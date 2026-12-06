@@ -61,14 +61,36 @@ public sealed class TorrentEngine : IAsyncDisposable
         return manager;
     }
 
-    public Task PauseAsync(TorrentManager manager) => manager.PauseAsync();
+    /// <summary>Espera o torrent sair do estado "Stopping" (uma parada em andamento). O MonoTorrent não aceita
+    /// iniciar, parar ou remover enquanto ele ainda está parando: um clique rápido em Pausar/Remover estourava erro.</summary>
+    private static async Task WaitWhileStoppingAsync(TorrentManager manager)
+    {
+        var limite = DateTime.UtcNow + TimeSpan.FromSeconds(10);
+        while (manager.State == TorrentState.Stopping && DateTime.UtcNow < limite)
+            await Task.Delay(100);
+    }
 
-    public Task ResumeAsync(TorrentManager manager) => manager.StartAsync();
+    /// <summary>Pausa só se ainda estiver rodando. Chamar duas vezes (ou em um torrent parado) não faz nada.</summary>
+    public async Task PauseAsync(TorrentManager manager)
+    {
+        await WaitWhileStoppingAsync(manager);
+        if (manager.State is TorrentState.Stopped or TorrentState.Stopping) return;
+        await manager.PauseAsync();
+    }
+
+    /// <summary>Retoma só se estiver pausado ou parado. Um torrent já em andamento não é iniciado de novo.</summary>
+    public async Task ResumeAsync(TorrentManager manager)
+    {
+        await WaitWhileStoppingAsync(manager);
+        if (manager.State is TorrentState.Paused or TorrentState.Stopped or TorrentState.Error)
+            await manager.StartAsync();
+    }
 
     /// <summary>Remove da lista e para o download. Os arquivos já baixados ficam na pasta.</summary>
     public async Task RemoveAsync(TorrentManager manager)
     {
-        await manager.StopAsync();
+        await WaitWhileStoppingAsync(manager);
+        if (manager.State != TorrentState.Stopped) await manager.StopAsync();
         await _engine.RemoveAsync(manager);
     }
 

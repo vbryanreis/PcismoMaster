@@ -130,19 +130,28 @@ public partial class MainWindow
         RefreshTorrents();
     }
 
+    // Handlers async void: sem try/catch, qualquer exceção do MonoTorrent derruba o programa inteiro.
     private async void BtnTorrentPause_Click(object sender, RoutedEventArgs e)
     {
         if (SelectedTorrent() is not TorrentManager m || _torrent == null) return;
-        await _torrent.PauseAsync(m);
-        SetPausedSaved(m, true);
+        try
+        {
+            await _torrent.PauseAsync(m);
+            SetPausedSaved(m, true);
+        }
+        catch (Exception ex) { TorrentStatus.Text = "Não consegui pausar: " + ex.Message; }
         RefreshTorrents();
     }
 
     private async void BtnTorrentResume_Click(object sender, RoutedEventArgs e)
     {
         if (SelectedTorrent() is not TorrentManager m || _torrent == null) return;
-        await _torrent.ResumeAsync(m);
-        SetPausedSaved(m, false);
+        try
+        {
+            await _torrent.ResumeAsync(m);
+            SetPausedSaved(m, false);
+        }
+        catch (Exception ex) { TorrentStatus.Text = "Não consegui retomar: " + ex.Message; }
         RefreshTorrents();
     }
 
@@ -152,9 +161,13 @@ public partial class MainWindow
         if (MessageBox.Show(this, $"Remover \"{m.Name}\" da lista?\n\nOs arquivos já baixados continuam na pasta.", "Torrent",
                             MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
         string id = TorrentEngine.IdOf(m);
-        await _torrent.RemoveAsync(m);
-        _settings.Torrents.RemoveAll(t => t.Id == id);
-        SaveTorrents();
+        try
+        {
+            await _torrent.RemoveAsync(m);
+            _settings.Torrents.RemoveAll(t => t.Id == id);
+            SaveTorrents();
+        }
+        catch (Exception ex) { TorrentStatus.Text = "Não consegui remover: " + ex.Message; }
         RefreshTorrents();
     }
 
