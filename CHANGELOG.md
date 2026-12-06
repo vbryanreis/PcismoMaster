@@ -2,6 +2,10 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## Não lançado
+
+- **Torrent não derruba mais o programa.** Clicar em Pausar, Retomar ou Remover logo após outra ação fazia o MonoTorrent lançar erro ("Stopping") e o app fechava. Agora a ação espera o torrent parar, ignora o que não se aplica e mostra o erro no rodapé se algo ainda falhar.
+
 ## 0.30.0
 
 - **Torrent não some mais ao fechar o programa.** A lista é salva (links magnet e cópias dos arquivos .torrent, em %AppData%\PcismoMaster\torrents). Ao abrir de novo, os downloads voltam sozinhos, e os pausados continuam pausados. Ao fechar, o programa espera até 5 s para o motor gravar o progresso.
