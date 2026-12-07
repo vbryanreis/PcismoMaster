@@ -2,7 +2,7 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
-## Não lançado
+## 0.30.2
 
 - **Torrent deixa o disco menos sobrecarregado.** Com muitos peers, o programa gravava milhares de blocos pequenos ao mesmo tempo e levava o disco a 100%. O limite caiu de 300 para 100 conexões no total e de 120 para 40 por torrent.
 
