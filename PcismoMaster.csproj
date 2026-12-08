@@ -10,7 +10,7 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <AssemblyName>PcismoMaster</AssemblyName>
     <Product>PcismoMaster</Product>
-    <Version>0.31.0</Version>
+    <Version>0.31.1</Version>
     <!-- Sempre otimizado: o BENCH e os stress tests precisam do JIT otimizado também em Debug -->
     <Optimize>true</Optimize>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -19,9 +19,9 @@
     <TieredPGO>true</TieredPGO>
     <!-- Menos memória em uso normal: sem o GC concorrente (um thread extra e um heap maior para coletar em segundo plano). -->
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
-    <!-- Deixa o .exe mais leve: comprime os assemblies dentro do single-file (nada é removido;
-         tudo é descomprimido em memória ao abrir). Só vale no publish single-file (Release). -->
-    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- Sem compressão no single-file: o .exe fica maior, mas o uso de memória cai ~130 MB (medido: 260 → 120 MB).
+         Os assemblies são carregados direto do arquivo, sem descomprimir tudo em memória ao abrir. -->
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <!-- JOGOS · Promoções: chave do app na API do IsThereAnyDeal. NUNCA vai para o código: o workflow de Release passa

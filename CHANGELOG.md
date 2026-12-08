@@ -2,6 +2,10 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## 0.31.1
+
+- **Programa usa menos memória aberto.** O executável deixou de vir comprimido: o uso de memória caiu de cerca de 260 MB para 120 MB (medido no Gerenciador de Tarefas). O arquivo fica maior, de 95 MB para cerca de 224 MB.
+
 ## 0.31.0
 
 - **Módulo de torrent removido** (FERRAMENTAS · Torrent). A aba travava o programa, que chegou a fechar com erro ao pausar e remover, e os downloads ativos lotavam o disco. Saem o motor MonoTorrent, a aba, as configurações de porta e a lista salva. Os arquivos já baixados não são apagados.
