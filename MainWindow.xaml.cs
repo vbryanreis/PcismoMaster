@@ -112,7 +112,6 @@ public partial class MainWindow : Window
         // A janela aparece já; as coletas pesadas (WMI, sensores, GPU) rodam em paralelo fora da thread da janela.
         Loaded += async (_, _) => await LoadHardwareAsync();
         Loaded += async (_, _) => await WinUpdateStartupCheckAsync();
-        Loaded += (_, _) => _ = RestoreTorrentsAsync(); // volta com os downloads da última sessão
         InitAccount();
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -164,10 +163,6 @@ public partial class MainWindow : Window
             ShutdownInteg();
             _launchCts?.Cancel();
             _monitor.Dispose();
-            // Para os downloads e grava o estado sem travar a janela (o fechamento não espera o motor).
-            _torrentTimer?.Stop();
-            // Espera até 5 s o motor parar e gravar o progresso; a thread de fundo evita travar a janela.
-            if (_torrent != null) { try { Task.Run(() => _torrent.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5)); } catch { } _torrent = null; }
         };
     }
 
@@ -315,7 +310,6 @@ public partial class MainWindow : Window
             case "PageTasks": InitTasks(); break;
             case "PageApps": InitApps(); break;
             case "PageUtil": InitUtil(); break;
-            case "PageTorrent": InitTorrent(); break;
             case "PageUninstall": InitUninstall(); break;
             case "PageSettings": InitSettings(); break;
             case "PageMaint": InitMaint(); break;
@@ -326,7 +320,7 @@ public partial class MainWindow : Window
 
     private void ShowPage(string name)
     {
-        foreach (var p in new FrameworkElement[] { PageHome, PageSettings, PageOptStart, PageOptUpdate, PageOptDebloat, PageOptGeral, PageOptPriv, PageOptPower, PageOptNet, PageOptAdv, PageOptMitig, PageOptSvc, PageOptBios, PageOptLook, PageOptGpu, PageOptProfiles, PageOptClean, PageMaint, PageDash, PageSystem, PageSensors, PageGpu, PageGames, PageBottleneck, PageOverlay, PageBench, PageOc, PageInteg, PageLauncher, PageDeals, PageDriver, PageStartup, PageTasks, PageApps, PageUtil, PageTorrent, PageUninstall, PageDisks, PageEnergy, PageNet, PageStress })
+        foreach (var p in new FrameworkElement[] { PageHome, PageSettings, PageOptStart, PageOptUpdate, PageOptDebloat, PageOptGeral, PageOptPriv, PageOptPower, PageOptNet, PageOptAdv, PageOptMitig, PageOptSvc, PageOptBios, PageOptLook, PageOptGpu, PageOptProfiles, PageOptClean, PageMaint, PageDash, PageSystem, PageSensors, PageGpu, PageGames, PageBottleneck, PageOverlay, PageBench, PageOc, PageInteg, PageLauncher, PageDeals, PageDriver, PageStartup, PageTasks, PageApps, PageUtil, PageUninstall, PageDisks, PageEnergy, PageNet, PageStress })
             p.Visibility = p.Name == name ? Visibility.Visible : Visibility.Collapsed;
     }
 
