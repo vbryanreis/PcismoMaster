@@ -21,7 +21,7 @@
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <!-- Deixa o .exe mais leve: comprime os assemblies dentro do single-file (nada é removido;
          tudo é descomprimido em memória ao abrir). Só vale no publish single-file (Release). -->
-    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <!-- JOGOS · Promoções: chave do app na API do IsThereAnyDeal. NUNCA vai para o código: o workflow de Release passa
