@@ -57,17 +57,6 @@ public sealed class CustomGame
 }
 
 /// <summary>Configurações em %AppData%\PcismoMaster. A chave da API é cifrada com DPAPI (só este usuário do Windows a lê).</summary>
-/// <summary>Um download salvo: link magnet ou cópia do arquivo .torrent, pasta de destino e se estava pausado.</summary>
-public sealed class TorrentEntry
-{
-    /// <summary>Identificador (hash do torrent em hexadecimal), para achar e remover a entrada depois.</summary>
-    public string Id { get; set; } = "";
-    public string Magnet { get; set; } = "";
-    public string TorrentFile { get; set; } = "";
-    public string SavePath { get; set; } = "";
-    public bool Paused { get; set; }
-}
-
 public sealed class AppSettings
 {
     public static string Folder { get; } =
@@ -108,11 +97,6 @@ public sealed class AppSettings
     public List<DealFavorite> DealFavorites { get; set; } = new();
     /// <summary>JOGOS · Promoções: DRMs marcados no filtro "Onde o jogo roda" (vazio = qualquer).</summary>
     public List<int> DealsDrm { get; set; } = new();
-
-    // TORRENT: porta de escuta fixa (liberada no roteador ou por UPnP) para receber conexões de peers
-    public int TorrentPort { get; set; } = 6881;
-    /// <summary>Downloads da lista, para voltarem sozinhos quando o programa abrir de novo.</summary>
-    public List<TorrentEntry> Torrents { get; set; } = new();
 
     // Aparência
     public bool LightTheme { get; set; }

@@ -709,63 +709,6 @@ Test("Language: translations file is well formed, keeps CAPS and translates each
     Assert(ResetExplode.Modular.Loc.T("texto que não existe", "en") == "texto que não existe");
     Assert(ResetExplode.Modular.Loc.T("Pesquisar", "pt") == "Pesquisar");
 });
-Test("Torrent: only well-formed magnet links with a btih hash are accepted", () => {
-    Assert(TorrentCore.IsMagnet("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"));
-    Assert(TorrentCore.IsMagnet("magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ234567&dn=teste&tr=udp://x:1"));
-    Assert(!TorrentCore.IsMagnet("http://exemplo.com/arquivo.torrent"));
-    Assert(!TorrentCore.IsMagnet("magnet:?xt=urn:btih:curto"));
-    Assert(!TorrentCore.IsMagnet("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567 e lixo"));
-    Assert(!TorrentCore.IsMagnet(null));
-});
-Test("Torrent: save folder must be a full path, not a drive root, and not a system folder", () => {
-    Assert(TorrentCore.ValidateSavePath(@"D:\Downloads\Torrents") == null);
-    Assert(TorrentCore.ValidateSavePath(@"  D:\Jogos\Torrents  ") == null);
-    Assert(TorrentCore.ValidateSavePath("") != null);
-    Assert(TorrentCore.ValidateSavePath(null) != null);
-    Assert(TorrentCore.ValidateSavePath(@"relativo\pasta") != null);
-    Assert(TorrentCore.ValidateSavePath(@"D:\") != null);
-    Assert(TorrentCore.ValidateSavePath(@"D:") != null);
-    Assert(TorrentCore.ValidateSavePath(@"C:\Windows") != null);
-    Assert(TorrentCore.ValidateSavePath(@"c:\windows\temp") != null);
-    Assert(TorrentCore.ValidateSavePath(@"C:\Program Files\App") != null);
-    Assert(TorrentCore.ValidateSavePath(@"C:\ProgramData") != null);
-    Assert(TorrentCore.ValidateSavePath(@"C:\Users\Pedro\Downloads") == null);
-});
-Test("Torrent: speed and progress are readable and clamped", () => {
-    Assert(TorrentCore.FormatRate(512 * 1024).EndsWith("KB/s"));
-    Assert(TorrentCore.FormatRate(1572864).EndsWith("MB/s"));
-    Assert(TorrentCore.FormatRate(-5).StartsWith("0"));
-    Assert(TorrentCore.FormatProgress(0.452).StartsWith("45"));
-    Assert(TorrentCore.FormatProgress(2.0).StartsWith("100"));
-    Assert(TorrentCore.FormatProgress(double.NaN).StartsWith("0"));
-});
-
-Test("Torrent: ETA reads like qBittorrent (seconds, minutes, hours, days, infinity)", () => {
-    Assert(TorrentCore.FormatEta(1000, 0) == "∞");
-    Assert(TorrentCore.FormatEta(0, 1000) == "—");
-    Assert(TorrentCore.FormatEta(45 * 1000L, 1000) == "45 s");
-    Assert(TorrentCore.FormatEta(190 * 1000L, 1000) == "3 min 10 s");
-    Assert(TorrentCore.FormatEta(7500 * 1000L, 1000) == "2 h 05 min");
-    Assert(TorrentCore.FormatEta(100000 * 1000L, 1000) == "1 d 3 h");
-});
-
-Test("Torrent: listen port must be a non-system port", () => {
-    Assert(TorrentCore.IsValidPort(6881));
-    Assert(TorrentCore.IsValidPort(1024));
-    Assert(TorrentCore.IsValidPort(65535));
-    Assert(!TorrentCore.IsValidPort(80));
-    Assert(!TorrentCore.IsValidPort(0));
-    Assert(!TorrentCore.IsValidPort(70000));
-});
-
-Test("Torrent: size and ratio are readable", () => {
-    Assert(TorrentCore.FormatSize(0) == "—");
-    Assert(TorrentCore.FormatSize(1024).EndsWith("KB"));
-    Assert(TorrentCore.FormatSize(845L * 1024 * 1024).EndsWith("MB"));
-    Assert(TorrentCore.FormatSize(3L * 1024 * 1024 * 1024).EndsWith("GB"));
-    Assert(TorrentCore.FormatRatio(0, 100) == "0,00" || TorrentCore.FormatRatio(0, 100) == "0.00");
-    Assert(TorrentCore.FormatRatio(125, 100).StartsWith("1"));
-});
 Test("SMART: the ATA attribute table is parsed, raw values are little-endian and status follows the thresholds", () => {
     static byte[] Table(params (int id, int cur, int worst, long raw)[] e)
     {
