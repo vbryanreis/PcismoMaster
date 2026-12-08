@@ -2,7 +2,7 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
-## Não lançado
+## 0.31.0
 
 - **Módulo de torrent removido** (FERRAMENTAS · Torrent). A aba travava o programa, que chegou a fechar com erro ao pausar e remover, e os downloads ativos lotavam o disco. Saem o motor MonoTorrent, a aba, as configurações de porta e a lista salva. Os arquivos já baixados não são apagados.
 
