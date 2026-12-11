@@ -7,7 +7,7 @@ using System.Windows.Shapes;
 namespace ResetExplode;
 
 /// <summary>
-/// Cores do programa (botão da paleta na barra de título). À esquerda, o que pintar (destaque e as três cores dos ícones);
+/// Cores do programa (botão da paleta na barra de título). À esquerda, o que pintar (destaque, textos, fundo e as duas cores dos ícones);
 /// à direita, um seletor de cor: quadrado de saturação × brilho, barra com todos os tons, prévia e código #RRGGBB.
 /// Arrastar já mostra a cor no app inteiro; salva ao soltar o mouse.
 /// </summary>
@@ -76,9 +76,8 @@ public partial class MainWindow
             new ColorTarget("Texto secundário", "Explicações, legendas e textos mais apagados.", light ? "#55555C" : "#9A9AA2", () => _settings.ColorMuted, v => _settings.ColorMuted = v),
             new ColorTarget("Fundo do programa", "O fundo das telas e do menu lateral.", light ? "#F4F4F2" : "#0E0E10", () => _settings.ColorBg, v => _settings.ColorBg = v),
             new ColorTarget("Cartões e painéis", "O fundo dos cartões, caixas e listas.", light ? "#FFFFFF" : "#131315", () => _settings.ColorCard, v => _settings.ColorCard = v),
-            new ColorTarget("Ícones · cor 1", "A cor principal dos ícones.", light ? "#2F5BE0" : "#3D6BFF", () => _settings.ColorIconA, v => _settings.ColorIconA = v),
-            new ColorTarget("Ícones · cor 2", "A cor de realce dos ícones.", light ? "#E8452A" : "#FF5A36", () => _settings.ColorIconB, v => _settings.ColorIconB = v),
-            new ColorTarget("Ícones · cor 3", "A cor clara dos ícones (escura no modo claro).", light ? "#1E2A4A" : "#EFE6D2", () => _settings.ColorIconC, v => _settings.ColorIconC = v),
+            new ColorTarget("Ícones · desenho", "A cor do traço dos ícones.", light ? "#2A2E36" : "#E4E6E9", () => _settings.ColorIconA, v => _settings.ColorIconA = v),
+            new ColorTarget("Ícones · bloco", "O quadrado atrás de cada ícone.", light ? "#D3D8E0" : "#4C515C", () => _settings.ColorIconB, v => _settings.ColorIconB = v),
         };
         ColorTarget current = targets[0];
         double hue = 0, sat = 0, val = 0;
@@ -159,8 +158,13 @@ public partial class MainWindow
 
         // prévia dos ícones
         var preview = new WrapPanel { Margin = new Thickness(0, 16, 0, 0) };
-        foreach (var k in new[] { "home", "gear", "palette", "trash", "shield", "bolt", "box", "target", "layers", "flame" })
-            if (FlatIcons.Create(k, 26) is { } ic) { ic.Margin = new Thickness(0, 0, 12, 0); preview.Children.Add(ic); }
+        if (!ThemeManager.Legacy)
+            foreach (var g in new[] { "\uE80F", "\uE713", "\uE790", "\uE74D", "\uEA18", "\uE945", "\uE7B8", "\uE7F4", "\uE81E", "\uE896" })
+            {
+                var ic = FlatIcons.Tile(g, 30);
+                ic.Margin = new Thickness(0, 0, 10, 0);
+                preview.Children.Add(ic);
+            }
         right.Children.Add(preview);
 
         var bar = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };

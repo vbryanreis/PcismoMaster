@@ -513,9 +513,8 @@ cores|Colors|Colores
 voltar tudo ao padrão|Reset everything to default|Volver todo a lo predeterminado
 botões principais na cor de destaque|Main buttons in the accent color|Botones principales en el color de acento
 destaque|Accent|Acento
-ícones · cor 1|Icons · color 1|Iconos · color 1
-ícones · cor 2|Icons · color 2|Iconos · color 2
-ícones · cor 3|Icons · color 3|Iconos · color 3
+ícones · desenho|Icons · drawing|Iconos · dibujo
+ícones · bloco|Icons · tile|Iconos · bloque
 texto|Text|Texto
 texto secundário|Secondary text|Texto secundario
 fundo do programa|Program background|Fondo del programa
@@ -537,7 +536,6 @@ títulos e o texto principal de todas as telas.|Titles and the main text of ever
 explicações, legendas e textos mais apagados.|Explanations, captions and dimmer texts.|Explicaciones, leyendas y textos más tenues.
 o fundo das telas e do menu lateral.|The background of the screens and the side menu.|El fondo de las pantallas y del menú lateral.
 o fundo dos cartões, caixas e listas.|The background of cards, boxes and lists.|El fondo de las tarjetas, cajas y listas.
-a cor principal dos ícones.|The main icon color.|El color principal de los iconos.
-a cor de realce dos ícones.|The icon highlight color.|El color de realce de los iconos.
-a cor clara dos ícones (escura no modo claro).|The light icon color (dark in light mode).|El color claro de los iconos (oscuro en modo claro).
+a cor do traço dos ícones.|The icon line color.|El color del trazo de los iconos.
+o quadrado atrás de cada ícone.|The square behind each icon.|El cuadrado detrás de cada icono.
 o que você quer fazer?|What do you want to do?|¿Qué quieres hacer?

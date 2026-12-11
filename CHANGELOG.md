@@ -2,6 +2,10 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
+## Não lançado
+
+- **Ícones novos, mais discretos.** Os desenhos coloridos deram lugar a ícones de linha em blocos neutros, no estilo das Configurações do Windows 11. No menu, o bloco da página aberta acende na cor de destaque. Em Configurações, as três cores dos ícones viraram duas (desenho e bloco). O tema Legacy não muda.
+
 ## 0.31.1
 
 - **Programa usa menos memória aberto.** O executável deixou de vir comprimido: o uso de memória caiu de cerca de 260 MB para 120 MB (medido no Gerenciador de Tarefas). O arquivo fica maior, de 95 MB para cerca de 224 MB.
