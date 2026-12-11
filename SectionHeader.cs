@@ -5,7 +5,7 @@ using System.Windows.Media;
 namespace ResetExplode;
 
 /// <summary>
-/// Cabeçalho padrão dos cartões (o da aba Drivers): ícone chapado (FlatIcons) num quadrado discreto, título e uma linha
+/// Cabeçalho padrão dos cartões (o da aba Drivers): ícone de linha (FlatIcons) num bloco neutro, título e uma linha
 /// de explicação. Em XAML: &lt;local:SectionHeader Icon="&amp;#xE713;" Title="…" Subtitle="…"/&gt;; no código: <see cref="MainWindow.CardHeader"/>.
 /// As cores vêm do tema (DynamicResource), então acompanham claro/escuro e a cor de destaque.
 /// </summary>
@@ -31,8 +31,8 @@ public sealed class SectionHeader : DockPanel
         Margin = new Thickness(0, 0, 0, 12);
         _sub.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
         _tile.Child = TileIcon("");
-        if (ThemeManager.Legacy) _tile.CornerRadius = new CornerRadius(11); // tema Legacy: quadrado arredondado no degradê do tema
-        _tile.SetResourceReference(Border.BackgroundProperty, ThemeManager.Legacy ? "AccentGradient" : "Hover");
+        _tile.CornerRadius = ThemeManager.Legacy ? new CornerRadius(11) : FlatIcons.TileCorner(44); // Legacy: no degradê do tema
+        _tile.SetResourceReference(Border.BackgroundProperty, ThemeManager.Legacy ? "AccentGradient" : "IconB");
         SetDock(_tile, Dock.Left);
         Children.Add(_tile);
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
@@ -44,7 +44,7 @@ public sealed class SectionHeader : DockPanel
     /// <summary>Ícone chapado no tema atual; no Legacy, o glifo da fonte em branco sobre o degradê (como na 0.12.0).</summary>
     private static FrameworkElement TileIcon(string glyph)
     {
-        if (!ThemeManager.Legacy) return FlatIcons.ForGlyph(glyph, 24);
+        if (!ThemeManager.Legacy) return FlatIcons.ForGlyph(glyph, 20);
         var tb = new TextBlock { Text = glyph, FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         tb.SetResourceReference(TextBlock.FontFamilyProperty, "Icons");
         tb.SetResourceReference(TextBlock.ForegroundProperty, "OnAccent");

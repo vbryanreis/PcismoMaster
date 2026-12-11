@@ -79,9 +79,9 @@ public partial class MainWindow
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
-        var icon = new Border { Width = 44, Height = 44, CornerRadius = ThemeManager.R(12), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Top,
-            Child = FlatIcons.ForGlyph(t.Icon, 26) };
-        icon.SetResourceReference(Border.BackgroundProperty, "Hover");
+        var icon = new Border { Width = 44, Height = 44, CornerRadius = ThemeManager.Legacy ? ThemeManager.R(12) : FlatIcons.TileCorner(44), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Top,
+            Child = FlatIcons.ForGlyph(t.Icon, 22) };
+        icon.SetResourceReference(Border.BackgroundProperty, "IconB");
         if (ThemeManager.Legacy) // tema Legacy: glifo na cor do bloco sobre um fundo da mesma cor, como na 0.12.0
         {
             icon.Background = new SolidColorBrush(Color.FromArgb(0x2A, c.R, c.G, c.B));
@@ -122,7 +122,7 @@ public partial class MainWindow
                 sp.Children.Add(new TextBlock { Text = p.Icon, FontFamily = (FontFamily)FindResource("Icons"), FontSize = 15, Width = 30, VerticalAlignment = VerticalAlignment.Center, Foreground = (Brush)FindResource("Accent") });
             else
             {
-                var pi = FlatIcons.ForGlyph(p.Icon, 16);
+                var pi = FlatIcons.Tile(p.Icon, 28);
                 pi.Margin = new Thickness(0, 0, 14, 0);
                 pi.VerticalAlignment = VerticalAlignment.Center;
                 sp.Children.Add(pi);
