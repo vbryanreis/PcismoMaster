@@ -2,7 +2,7 @@
 
 A numeração segue **SemVer** (`MAJOR.MINOR.PATCH`). Regras e processo em [docs/projeto/ATUALIZACOES.md](docs/projeto/ATUALIZACOES.md).
 
-## Não lançado
+## 0.31.2
 
 - **Ícones novos, mais discretos.** Os desenhos coloridos deram lugar a ícones de linha em blocos neutros, no estilo das Configurações do Windows 11. No menu, o bloco da página aberta acende na cor de destaque. Em Configurações, as três cores dos ícones viraram duas (desenho e bloco). O tema Legacy não muda.
 
